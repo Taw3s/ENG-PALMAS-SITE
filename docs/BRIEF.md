@@ -18,18 +18,22 @@ Em menos de um minuto, no celular, o visitante precisa responder:
 
 1. **Nada inventado.** Nenhum número, órgão, prazo, atestado, depoimento ou certificação sem fonte.
 2. **Nenhum marcador visível.** Dado ausente some da página: sem `[[PREENCHER]]`, sem "em breve",
-   sem rótulo com valor vazio. O que falta aparece só no log do build.
+   sem rótulo com valor vazio. Isso vale para o site publicado; a prévia segue a regra 6.
 3. **Imagem de IA nunca representa obra, equipe ou sede.** Desenho técnico em SVG é permitido.
 4. **As fotos atuais dos dois fóruns ficam fora** até haver autorização de uso. Também não entram
    nas versões de teste.
 5. **Refazer do zero.** Do site antigo só se aproveita o que está na seção 3.
+6. **Falta de dado não para a construção.** Todos os campos já existem nos arquivos de dados, vazios.
+   Na prévia local, os vazios aparecem como "a confirmar"; no site publicado, são omitidos.
+   Preencher um campo depois não pode exigir mudança de layout ou de código.
 
 ## 3. Conteúdo disponível
 
 **Empresa**
 - Nome: EngPalmas, em Palmas/TO
+- CNPJ: 38.062.973/0001-28 (informado pelo dono; dígitos verificadores corretos; cadastro ainda não consultado)
 - Telefone (63) 3215-1305 e WhatsApp (63) 98422-2219
-- Endereço: Qd. 903 Sul, Alameda 19, QD 15, Lote 11, Plano Diretor Sul
+- Endereço: Qd. 903 Sul, Alameda 19, QD 15, Lote 11, Plano Diretor Sul. Sede própria (confirmado)
 - Logo: `logoENG.png` (500×500; vetorizar em SVG e comparar com o original)
 - Serviços: obras civis, subestações abrigadas de 34,5 kV, iluminação pública, projeto e execução
   integrados, levantamento topográfico
@@ -47,28 +51,35 @@ Em menos de um minuto, no celular, o visitante precisa responder:
 | Iluminação pública | Nova Rosalândia | Iluminação pública | Sem informação |
 | Obra a identificar | Ananás | Desconhecida | Sem informação |
 
-**A confirmar com a empresa antes de publicar:** os dois escopos acima, a grafia do nome da escola,
-a expressão "sede própria" e a localização da sede (as coordenadas do site antigo não foram conferidas).
+**A confirmar antes de publicar** (não impede a construção)
+- Os dois escopos acima e a grafia do nome da escola
+- **Em nome de qual empresa cada obra foi executada, e em que ano.** Se foi por outra empresa ou
+  como subcontratada, o texto precisa dizer isso
+- As coordenadas da sede no site antigo, que não foram conferidas
 
-**Pendente**
-- Mínimo para começar a execução: CNPJ e pelo menos 5 fotos próprias, cada uma com o nome da obra
-- Para a página de habilitação: CREA da empresa, nome e CREA do responsável técnico
-- Desejável: contratos ou atestados (órgão, objeto, área, prazo), e-mail e CEP
+**A empresa vai enviar depois**
+- CREA da empresa, nome e CREA do responsável técnico
+- Fotos próprias, com o nome da obra em cada uma
+- Cidade da escola e descrição da obra de Ananás
+- Se houver: contratos ou atestados (órgão, objeto, área, prazo) e e-mail
 
-Com o CNPJ, pesquisar razão social, fundação, CEP e contratos em fontes oficiais. Registrar a fonte
-de cada dado e pedir confirmação antes de publicar.
+Pesquisar pelo CNPJ, em fontes oficiais: razão social, situação, fundação, CEP e contratos (PNCP).
+Registrar a fonte de cada dado. Se a rede da sessão bloquear a consulta, seguir sem ela.
 
 ## 4. Páginas
 
 1. **Home**, curta: abertura, mapa das obras, até 3 obras em destaque, serviços, contato.
-2. **Obras**: as que têm página aparecem com foto; as outras, em lista simples com nome e cidade.
+2. **Obras**: as que têm página aparecem em destaque; as outras, em lista simples com nome e cidade.
 3. **Página de obra**: fotos, o que foi executado e ficha só com os campos existentes.
-   Só existe com **pelo menos 1 foto autorizada e escopo confirmado**.
+   A prévia mostra a página de todas. No site publicado, só entra a que tiver **escopo confirmado**.
+   Foto é opcional: sem ela, a página abre com a localização da obra no mapa e um desenho técnico
+   genérico da categoria, que não pode parecer retrato da obra real.
 4. **Habilitação técnica**: dados cadastrais, CREA, responsável técnico, serviços e obras. Precisa
-   imprimir bem em A4. Só entra no ar com CNPJ e CREA; antes disso, fica fora também do menu.
+   imprimir bem em A4. Construir já; só entra no ar e no menu com CNPJ e CREA.
 
-Hoje nenhuma obra cumpre a regra do item 3. Se isso não mudar, a home mostra o mapa e a lista, sem
-a seção de destaques, e o layout precisa continuar parecendo completo.
+Hoje nenhuma obra tem escopo confirmado. Se isso não mudar, a home publicada mostra o mapa e a lista,
+sem a seção de destaques, e o layout precisa continuar parecendo completo. Testar os dois estados:
+com os dados de hoje e com uma obra de exemplo completa, que nunca é publicada.
 
 ## 5. Direção visual
 
@@ -81,10 +92,11 @@ usar um tom mais escuro, como `#C43F00` (cerca de 5,2:1).
 
 Construir **3 versões da primeira tela**, em celular e desktop, com o mesmo texto:
 - **A. Prancha técnica** (recomendada): fundo claro, linhas de planta baixa, cotas e carimbo de projeto.
-- **B. Fotográfica**: fotos próprias grandes, pouco texto, laranja só em detalhes.
+- **B. Editorial**: tipografia grande e a lista de obras e cidades como elemento principal, laranja só
+  em detalhes. Substitui a versão fotográfica, impossível de avaliar sem fotos.
 - **C. Noturna**: escura, com rede elétrica e iluminação acendendo.
 
-As três precisam diferir em composição e tipografia, não só em cor. **Parar e esperar a escolha.**
+As três precisam funcionar sem foto, ter lugar para receber fotos depois e diferir em composição e tipografia, não só em cor. **Parar e esperar a escolha.**
 Depois dela, registrar cores, fontes, espaçamentos e regras em `DESIGN.md`.
 
 **Momento principal:** o mapa do Tocantins acende cada cidade atendida conforme a rolagem, com o nome
@@ -106,7 +118,7 @@ aparece pronto e completo.
 - **Astro**, saída estática. A versão no npm em 2026-12-22 é a 7.5.3 e pede Node 22.23.4 ou superior.
 - Uma coleção `obras` em `src/content.config.ts`, com um arquivo por obra. Só nome é obrigatório;
   os demais campos são opcionais e o template omite os ausentes. Uma função única decide se a obra
-  ganha página, conforme a regra da seção 4.
+  entra no site publicado, conforme a regra da seção 4.
 - Mapa: `geojs-17-mun.json` do `tbrugz/geodata-br`, projetado com `d3-geo` e simplificado no build.
   O resultado é SVG; o GeoJSON não vai para o navegador.
 - Fotos em AVIF/WebP com vários tamanhos e metadados removidos. Fontes hospedadas no próprio site.
@@ -124,7 +136,7 @@ instalar. Lista completa em [pesquisa-repositorios.md](pesquisa-repositorios.md)
 
 ## 8. Etapas
 
-1. Conferir o mínimo da seção 3 e pesquisar com o CNPJ.
+1. Pesquisar com o CNPJ. Não esperar os dados que faltam.
 2. Criar as 3 versões da primeira tela. **Parar para a escolha.**
 3. Escrever `DESIGN.md`, montar a base em Astro, os dados e o mapa.
 4. Construir todas as páginas e revisar por capturas de tela.
@@ -134,7 +146,8 @@ instalar. Lista completa em [pesquisa-repositorios.md](pesquisa-repositorios.md)
 
 ## 9. Critérios de aprovação
 
-- [ ] Busca por `PREENCHER`, `em breve` e `SEU-DOMINIO` no site gerado retorna zero
+- [ ] O README explica, para leigo, como preencher um dado e adicionar foto a uma obra
+- [ ] Busca por `PREENCHER`, `a confirmar`, `em breve` e `SEU-DOMINIO` no site gerado retorna zero
 - [ ] Cada dado publicado tem fonte ou confirmação da empresa
 - [ ] Sem rolagem horizontal ou texto cortado em 360, 390, 768 e 1440 px
 - [ ] Lighthouse em celular: 90+ em performance e 95+ em acessibilidade, boas práticas e SEO
