@@ -1,0 +1,39 @@
+# Obra de exemplo com todos os campos preenchidos
+# Só o nome é obrigatório. Campo vazio não aparece no site publicado.
+nome: "Obra de exemplo com todos os campos preenchidos"
+nome_curto: "Obra de exemplo"   # usado no mapa e nas listas
+cidade: "Gurupi"
+local: "Rua de exemplo, 100"
+categoria: "iluminacao"   # judiciario, educacao, iluminacao ou urbanizacao
+servicos: [iluminacao]
+
+# confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
+confirmada: true
+# escopo_confirmado: há contrato ou documento para o que está em "escopo". Com true, a obra ganha página.
+escopo_confirmado: true
+# destaque: posição na página inicial (1, 2 ou 3). Vazio, não aparece lá.
+destaque:
+
+# Obra fictícia para testar o layout. Nunca é publicada.
+exemplo: true
+
+situacao: "concluída"   # "em andamento" ou "concluída". Só com confirmação da empresa
+contratante: "Contratante de exemplo"
+contrato: "000/0000"
+processo: "0000/0000"
+modalidade: "Concorrência eletrônica"
+assinatura: "01/01/2025"
+# A vigência só aparece no site depois que a situação for preenchida.
+vigencia: "01/01/2026"
+valor: "R$ 0,00"   # só aparece com publicar_valores: true em empresa.yaml
+area: "000 m²"
+inicio: "01/02/2025"
+conclusao: "01/12/2025"
+
+descricao: "Texto de exemplo para conferir a página com descrição preenchida."
+escopo:
+  - "Serviço de exemplo um"
+  - "Serviço de exemplo dois"
+  - "Serviço de exemplo três"
+
+fonte: "https://example.com"

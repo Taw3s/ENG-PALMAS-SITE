@@ -45,11 +45,12 @@ $RECYCLE.BIN/
 .Spotlight-V100
 .Trashes
 
-# --- Pacotes e dependências (caso algum dia entre build) ------------------
+# --- Pacotes e dependências (o package-lock.json fica versionado: a publicação depende dele) ------------------
 node_modules/
-package-lock.json
 yarn.lock
 dist/
+dist-previa/
+.astro/
 build/
 
 # --- Arquivos compactados de trabalho -------------------------------------

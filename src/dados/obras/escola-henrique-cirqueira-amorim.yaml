@@ -1,0 +1,42 @@
+# Reforma e ampliação da Escola Estadual Henrique Cirqueira Amorim
+# Só o nome é obrigatório. Campo vazio não aparece no site publicado.
+nome: "Reforma e ampliação da Escola Estadual Henrique Cirqueira Amorim"
+nome_curto:   # usado no mapa e nas listas
+cidade: "Araguaína"
+local: "Avenida Tocantins, 410, Setor Barros"
+categoria: "educacao"   # judiciario, educacao, iluminacao ou urbanizacao
+servicos: [obras-civis]
+
+# confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
+confirmada: true
+# escopo_confirmado: há contrato ou documento para o que está em "escopo". Com true, a obra ganha página.
+escopo_confirmado: true
+# destaque: posição na página inicial (1, 2 ou 3). Vazio, não aparece lá.
+destaque: 1
+
+situacao:   # "em andamento" ou "concluída". Só com confirmação da empresa
+contratante: "Secretaria da Educação, Juventude e Esportes"
+contrato: "003/2026"
+processo: "2025/27000/001254"
+modalidade: "Concorrência eletrônica"
+assinatura: "15/01/2026"
+# A vigência só aparece no site depois que a situação for preenchida.
+vigencia: "15/07/2027"
+valor: "R$ 1.849.500,00"   # só aparece com publicar_valores: true em empresa.yaml
+area:
+inicio:
+conclusao:
+
+descricao:
+escopo:
+  - "Demolição do pátio coberto, da secretaria e da sala dos professores"
+  - "Construção de salas de aula padrão"
+  - "Construção de biblioteca e laboratório de informática"
+  - "Construção de cozinha, sanitários e sala administrativa"
+  - "Piso de granitina no pátio"
+  - "Manutenção das telhas"
+  - "Substituição das esquadrias"
+  - "Reforma elétrica geral"
+  - "Pintura interna e externa, incluindo o muro"
+
+fonte: "https://pncp.gov.br/app/contratos/25053083000108/2026/10"

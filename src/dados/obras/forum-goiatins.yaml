@@ -1,0 +1,35 @@
+# Reforma e ampliação do Fórum da Comarca de Goiatins
+# Só o nome é obrigatório. Campo vazio não aparece no site publicado.
+nome: "Reforma e ampliação do Fórum da Comarca de Goiatins"
+nome_curto: "Reforma e ampliação do Fórum"   # usado no mapa e nas listas
+cidade: "Goiatins"
+local:
+categoria: "judiciario"   # judiciario, educacao, iluminacao ou urbanizacao
+servicos: [obras-civis]
+
+# confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
+confirmada: true
+# escopo_confirmado: há contrato ou documento para o que está em "escopo". Com true, a obra ganha página.
+escopo_confirmado: true
+# destaque: posição na página inicial (1, 2 ou 3). Vazio, não aparece lá.
+destaque:
+
+situacao:   # "em andamento" ou "concluída". Só com confirmação da empresa
+contratante: "Tribunal de Justiça do Estado do Tocantins"
+contrato: "316/2025"
+processo: "24.0.000010901-7"
+modalidade: "Concorrência eletrônica"
+assinatura: "31/07/2025"
+# A vigência só aparece no site depois que a situação for preenchida.
+vigencia: "26/07/2026"
+valor: "R$ 1.052.395,01"   # só aparece com publicar_valores: true em empresa.yaml
+area:
+inicio:
+conclusao:
+
+descricao:
+escopo:
+  - "Reforma do prédio do Fórum"
+  - "Ampliação do prédio do Fórum"
+
+fonte: "https://pncp.gov.br/app/contratos/25053190000136/2025/342"

@@ -1,0 +1,7 @@
+---
+// Linha de ficha. Sem valor, some no site publicado e vira "a confirmar" na prévia.
+import { FALTA } from '../lib/publicacao';
+interface Props { nome: string; valor?: string }
+const { nome, valor } = Astro.props;
+---
+{(valor || FALTA) && <div><dt>{nome}</dt><dd class:list={{ falta: !valor }}>{valor ?? FALTA}</dd></div>}

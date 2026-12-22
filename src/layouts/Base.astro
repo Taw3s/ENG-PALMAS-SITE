@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import saira from '@fontsource-variable/saira/files/saira-latin-standard-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+import { PREVIA, linkTel, obterEmpresa, temHabilitacao, url } from '../lib/publicacao';
+interface Props { titulo: string; descricao: string; inicio?: boolean; indexar?: boolean }
+const { titulo, descricao, inicio = false, indexar = true } = Astro.props;
+const e = await obterEmpresa();
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const abs = (c: string) => new URL(url(c), Astro.site).href;
+const menu = [
+  ['/obras/', 'Obras'], ['/#servicos', 'Serviços'],
+  ...(temHabilitacao(e) ? [['/habilitacao-tecnica/', 'Habilitação']] : []), ['/#contato', 'Contato'],
+];
+const dados = {
+  '@context': 'https://schema.org', '@type': 'GeneralContractor', name: e.nome, legalName: e.razao_social, taxID: e.cnpj,
+  url: abs('/'), logo: abs('/logo.svg'), image: abs('/compartilhar.png'), telephone: e.telefone && `+55 ${e.telefone}`, email: e.email,
+  foundingDate: e.fundacao?.split('/').reverse().join('-'),
+  address: { '@type': 'PostalAddress', streetAddress: [e.endereco, e.bairro].filter(Boolean).join(', '), addressLocality: e.cidade, addressRegion: e.uf, postalCode: e.cep, addressCountry: 'BR' },
+};
+const enderecoCurto = [e.endereco, e.cidade && `${e.cidade}/${e.uf}`].filter(Boolean).join(', ').replace(' (ACSO 91)', '');
+const aqui = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{titulo}</title><meta name="description" content={descricao} />
+    {indexar && !PREVIA ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#eef2f1" />
+    <link rel="icon" href={url('/logo.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={url('/icone-180.png')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="preload" href={saira} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" /><meta property="og:site_name" content={e.nome} />
+    <meta property="og:title" content={titulo} /><meta property="og:description" content={descricao} /><meta property="og:url" content={canonica} />
+    <meta property="og:image" content={abs('/compartilhar.png')} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="EngPalmas: obras civis e elétricas para o poder público no Tocantins" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {inicio && <script is:inline type="application/ld+json" set:html={JSON.stringify(dados)} />}
+    <style is:inline set:html={`@font-face{font-family:Saira;src:url(${saira}) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}`}></style>
+  </head>
+  <body class:list={{ inicio }}>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    {PREVIA && <p class="aviso">Prévia: mostra campos vazios e obras não confirmadas. Não publicar.</p>}
+    <div class="folha" id="topo">
+      <header>
+        <a class="marca" href={url('/')}><Logo /><span>{e.nome}</span></a>
+        <nav aria-label="Principal">{menu.map(([c, n]) => <a href={url(c)} aria-current={aqui === url(c) ? 'page' : undefined}>{n}</a>)}</nav>
+      </header>
+      <main id="conteudo" tabindex="-1"><slot /></main>
+      <footer class="carimbo">
+        <div><Logo /></div>
+        <dl>
+          {e.razao_social && <div><dt>Empresa</dt><dd>{e.razao_social}</dd></div>}
+          {e.cnpj && <div><dt>CNPJ</dt><dd>{e.cnpj}</dd></div>}
+          {e.crea && <div><dt>CREA</dt><dd>{e.crea}</dd></div>}
+          {e.endereco && <div class="largo"><dt>Sede</dt><dd>{enderecoCurto}</dd></div>}
+          {e.telefone && <div><dt>Telefone</dt><dd><a href={linkTel(e.telefone)}>{e.telefone}</a></dd></div>}
+        </dl>
+      </footer>
+    </div>
+  </body>
+</html>

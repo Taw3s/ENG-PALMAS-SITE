@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Campo from '../components/Campo.astro';
+import { FALTA, obterEmpresa, obterObras, temHabilitacao } from '../lib/publicacao';
+// Só existe no site publicado quando há CNPJ e CREA em src/dados/empresa.yaml.
+export async function getStaticPaths() {
+  return temHabilitacao(await obterEmpresa()) ? [{ params: { habilitacao: 'habilitacao-tecnica' } }] : [];
+}
+const e = await obterEmpresa();
+const obras = (await obterObras()).filter((o) => !o.data.exemplo);
+const contratos = obras.filter((o) => o.data.contrato);
+---
+<Base titulo="Habilitação técnica | EngPalmas" descricao="Dados cadastrais, registro profissional, serviços e contratos da EngPalmas.">
+  <div class="habil">
+    <div class="topo"><h1>Habilitação técnica</h1><button class="botao imprimir" type="button" hidden>Imprimir ou salvar em PDF</button></div>
+    <section><h2>Dados cadastrais</h2><dl class="ficha">
+      <Campo nome="Razão social" valor={e.razao_social} /><Campo nome="CNPJ" valor={e.cnpj} /><Campo nome="Situação cadastral" valor={e.situacao_cadastral} /><Campo nome="Abertura" valor={e.fundacao} />
+      <Campo nome="Endereço" valor={[e.endereco, e.bairro, `${e.cidade}/${e.uf}`, `CEP ${e.cep}`].join(', ')} /><Campo nome="Telefone" valor={e.telefone} /><Campo nome="E-mail" valor={e.email} /></dl></section>
+    <section><h2>Registro profissional</h2><dl class="ficha">
+      <Campo nome="CREA da empresa" valor={e.crea} /><Campo nome="Responsável técnico" valor={e.responsavel_tecnico} /><Campo nome="Título" valor={e.responsavel_titulo} /><Campo nome="CREA do responsável" valor={e.responsavel_crea} /></dl></section>
+    <section><h2>Serviços</h2><ul class="escopo">{e.servicos.map((s) => <li>{s.nome}</li>)}</ul></section>
+    {e.atividades.length > 0 && <section><h2>Atividades registradas no CNPJ</h2><ul class="escopo">{e.atividades.map((s) => <li>{s}</li>)}</ul></section>}
+    {(e.atestados.length > 0 || FALTA) && <section><h2>Atestados</h2>{e.atestados.length ? <ul class="escopo">{e.atestados.map((s) => <li>{s}</li>)}</ul> : <p class="falta">{FALTA}</p>}</section>}
+    <section class="inteira"><h2>Contratos públicos</h2>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela de contratos"><table><thead><tr><th>Obra</th><th>Cidade</th><th>Contratante</th><th>Contrato</th><th>Assinatura</th></tr></thead>
+        <tbody>{contratos.map(({ data: d }) => <tr><td>{d.nome}</td><td>{d.cidade}</td><td>{d.contratante}</td><td>{d.contrato}</td><td>{d.assinatura}</td></tr>)}</tbody></table></div>
+      {contratos.length > 0 && <p>Os contratos podem ser consultados no Portal Nacional de Contratações Públicas (pncp.gov.br) pelo CNPJ {e.cnpj}.</p>}
+    </section>
+  </div>
+</Base>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.imprimir');
+  if (b) { b.hidden = false; b.addEventListener('click', () => print()); }
+</script>

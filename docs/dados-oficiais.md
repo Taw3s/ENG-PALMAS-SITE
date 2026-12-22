@@ -25,6 +25,8 @@ As datas são do contrato. **Elas não provam que a obra começou ou terminou.**
 - Modalidade: Concorrência eletrônica
 - Valor global: R$ 1.052.395,01
 - Objeto: Contratação de empresa especializada em engenharia para realizar a obra de reforma e ampliação do Fórum da Comarca de Goiatins.
+- Aditivos no PNCP: 21/04/2026, execução por mais 30 dias e ajuste de serviços; 23/06/2026, reajuste. A vigência
+  final continua em 26/07/2026
 - Fonte: https://pncp.gov.br/app/contratos/25053190000136/2025/342
 
 ### Reforma e ampliação do Fórum da Comarca de Natividade
@@ -36,6 +38,8 @@ As datas são do contrato. **Elas não provam que a obra começou ou terminou.**
 - Modalidade: Concorrência eletrônica
 - Valor global: R$ 1.005.985,40
 - Objeto: Contratação de empresa especializada em engenharia para execução da Obra de Reforma e Ampliação do Fórum da Comarca de Natividade.
+- Aditivos no PNCP: 26/05/2026, vigência até 25/08/2026; 17/07/2026, **vigência até 24/10/2026**; 24/08/2026,
+  ajuste de serviços
 - Fonte: https://pncp.gov.br/app/contratos/25053190000136/2025/341
 
 ### Reforma do Centro de Ensino Médio Félix Camoa
@@ -69,6 +73,8 @@ As datas são do contrato. **Elas não provam que a obra começou ou terminou.**
 - Modalidade: Concorrência eletrônica
 - Valor global: R$ 1.919.153,63
 - Objeto: Contratação de empresa especializada na execução da obra de construção da Praça de Campo Alegre, localizada no Distrito de Paranã-TO, com o objetivo de promover a qualidade de vida da comunidade local, ofertar espaços de lazer e convívio social, e fomentar a economia e o turismo da região, conforme projetos anexos.
+- Atenção: o cadastro do PNCP mostra o nome "WATTS SOLUÇÕES LTDA" com o CNPJ da EngPalmas. O PDF do contrato está em
+  nome da Engpalmas e com a assinatura digital dela. Parece erro de cadastro do órgão; convém pedir a correção
 - Fonte: https://pncp.gov.br/app/contratos/49942422000175/2026/649
 
 ## Citada na imprensa, a confirmar

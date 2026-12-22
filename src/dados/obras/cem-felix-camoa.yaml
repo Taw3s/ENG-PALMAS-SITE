@@ -1,0 +1,40 @@
+# Reforma do Centro de Ensino Médio Félix Camoa
+# Só o nome é obrigatório. Campo vazio não aparece no site publicado.
+nome: "Reforma do Centro de Ensino Médio Félix Camoa"
+nome_curto: "Reforma do CEM Félix Camoa"   # usado no mapa e nas listas
+cidade: "Porto Nacional"
+local: "Av. Tocantins, Bairro Vila Nova"
+categoria: "educacao"   # judiciario, educacao, iluminacao ou urbanizacao
+servicos: [obras-civis]
+
+# confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
+confirmada: true
+# escopo_confirmado: há contrato ou documento para o que está em "escopo". Com true, a obra ganha página.
+escopo_confirmado: true
+# destaque: posição na página inicial (1, 2 ou 3). Vazio, não aparece lá.
+destaque: 2
+
+situacao:   # "em andamento" ou "concluída". Só com confirmação da empresa
+contratante: "Secretaria da Educação, Juventude e Esportes"
+contrato: "005/2026"
+processo: "2025/27000/011413"
+modalidade: "Concorrência eletrônica"
+assinatura: "09/01/2026"
+# A vigência só aparece no site depois que a situação for preenchida.
+vigencia: "09/07/2027"
+valor: "R$ 1.954.500,00"   # só aparece com publicar_valores: true em empresa.yaml
+area:
+inicio:
+conclusao:
+
+descricao:
+escopo:
+  - "Construção de guarita padrão"
+  - "Construção de passarela coberta"
+  - "Construção de central de GLP"
+  - "Adaptação da cozinha e do refeitório"
+  - "Adaptação de banheiros e vestiários"
+  - "Substituição da rede elétrica"
+  - "Pintura geral"
+
+fonte: "https://pncp.gov.br/app/contratos/25053083000108/2026/7"

@@ -1,109 +1,83 @@
-Projeto em desenvolvimento. Os dados institucionais (CNPJ, CREA, métricas) estão pendentes de fornecimento pelo cliente.
+# Site da EngPalmas
 
-# EngPalmas — Site Institucional
+Site da EngPalmas, empresa de obras civis e elétricas de Palmas (TO). Mostra a órgãos públicos e construtoras o que a
+empresa executa, onde tem obras e contratos e como falar com ela.
 
-Site institucional da EngPalmas, empresa de engenharia civil e elétrica de Palmas (TO),
-que executa edificações públicas, subestações abrigadas de 34,5 kV e projetos de
-iluminação pública para órgãos contratantes.
+Endereço: https://taw3s.github.io/ENG-PALMAS-SITE/
 
-Site publicado: https://taw3s.github.io/ENG-PALMAS-SITE/
+## Como preencher um dado
 
-## O problema que este projeto resolve
+Não é preciso saber programar. Os dados ficam em arquivos de texto:
 
-A empresa disputa licitações e contratos com órgãos públicos, mas não tinha nenhuma
-presença digital. Quando um contratante pesquisava o nome da empresa, não encontrava
-comprovação do que ela já havia entregue.
+| O que mudar | Arquivo |
+|---|---|
+| CREA, responsável técnico, telefone, e-mail, endereço | `src/dados/empresa.yaml` |
+| Dados de uma obra | `src/dados/obras/` (um arquivo por obra) |
 
-O site resolve isso ao transformar o histórico de obras em material verificável:
-cada obra executada tem uma página própria com localização, categoria e escopo, e o
-conjunto é apresentado num mapa do Tocantins que mostra a área de atuação real da
-empresa. O objetivo não é vender por impulso, e sim dar ao contratante um caminho
-rápido entre "quem é essa empresa" e "o que ela já executou".
+1. No GitHub, abra o arquivo e clique no lápis (**Edit this file**).
+2. Escreva depois dos dois-pontos, deixando um espaço. Exemplo: `area: 850 m²`
+3. Clique em **Commit changes**.
 
-## Obras documentadas
+Depois de 1 a 2 minutos o site se atualiza. Acompanhe na aba **Actions**: verde deu certo; vermelho deu erro, e o site
+antigo continua no ar.
 
-O site cobre 8 obras do Tocantins, organizadas em quatro categorias filtráveis:
+**Campo vazio não aparece no site.** Não escreva "em breve" nem "a definir": deixe em branco.
+Se o texto tiver dois-pontos ou `#`, coloque entre aspas: `descricao: "Etapa 1: cobertura"`.
 
-- **Judiciário** — Fórum de Natividade, Fórum de Goiatins
-- **Educação** — CEM Félix Camoa (Porto Nacional), Escola Estadual Henrique Cirqueira Amori
-- **Iluminação pública** — Miranorte, Monte do Carmo, Nova Rosalândia
-- **Outras** — Obra de Ananás
+### Campos que mudam o que aparece
 
-Sete municípios estão confirmados e marcados no mapa; o município da Escola Henrique
-Cirqueira ainda não foi informado pela empresa.
+| Campo | Efeito |
+|---|---|
+| `confirmada: false` | A obra não aparece em lugar nenhum |
+| `escopo_confirmado: true` e `escopo` preenchido | A obra ganha página própria. Sem isso, fica só na lista |
+| `destaque: 1` | Posição na página inicial (1, 2 ou 3) |
+| `situacao: concluída` | Troca "Contrato de 2026" por "Obra concluída" e passa a mostrar a vigência. Aceita também `em andamento` |
+| `crea` em `empresa.yaml` | Coloca a página "Habilitação técnica" no ar e no menu |
+| `publicar_valores: true` em `empresa.yaml` | Mostra o valor dos contratos |
 
-## Estado do conteúdo
+## Como adicionar fotos a uma obra
 
-O front-end está concluído, mas **o conteúdo institucional ainda está em
-preenchimento**. Os campos que dependem de dados oficiais da empresa — razão social,
-CNPJ, CREA, responsável técnico, e-mail institucional, além dos dados contratuais de
-cada obra — aparecem no HTML como marcadores `[[PREENCHER: chave]]`, destacados
-visualmente pela classe `.pendente`.
+1. Dê a cada foto um nome com número e legenda: `01 Fachada.jpg`, `02 Passarela coberta.jpg`.
+2. No GitHub, abra `src/fotos`, clique em **Add file → Create new file** e escreva `nome-da-obra/leia.md`, com o mesmo
+   nome do arquivo da obra. Exemplo: `cem-felix-camoa/leia.md`. Escreva qualquer coisa dentro e salve. Isso cria a pasta.
+3. Entre na pasta, clique em **Add file → Upload files**, arraste as fotos e salve.
 
-São 133 marcadores, correspondentes a 76 campos distintos. A escolha de usar chaves
-nomeadas em vez de texto genérico foi deliberada: cada campo pode ser localizado e
-substituído por busca, e o que falta fica explícito na página em vez de virar um dado
-inventado. As métricas da home (obras entregues, m² construídos) não animam enquanto
-o valor não for numérico.
+A foto 01 vira a principal e substitui o desenho técnico. O site reduz o tamanho e apaga a localização das fotos que
+exibe, mas **o repositório é público e guarda o original**. Só envie fotos próprias ou autorizadas.
 
-Enquanto os marcadores existirem, o site deve ser tratado como versão de trabalho.
+## Como adicionar uma obra
 
-## Stack
+Copie um arquivo de `src/dados/obras/`, troque o nome (sem espaço nem acento) e preencha. Só `nome` é obrigatório.
+A cidade precisa estar escrita como no mapa do IBGE, com acentos; se estiver errada, a publicação falha e avisa qual é.
 
-- **HTML5 semântico** — estrutura em seções com landmarks e atributos ARIA
-  (`aria-expanded`, `aria-controls`, `aria-labelledby`) para navegação por teclado
-  e leitores de tela.
-- **CSS3** — layout em Grid e Flexbox, design tokens via variáveis CSS,
-  View Transitions para a troca entre páginas de obra, e folha de estilo de
-  impressão dedicada (`@media print`), já que propostas costumam ser impressas.
-- **JavaScript (sem framework, sem dependências)** — filtro de obras por categoria,
-  menu responsivo e animações de entrada com `IntersectionObserver`.
-- **SVG inline** — o mapa do Tocantins com os municípios atendidos e a animação da
-  ordem de execução de uma obra são desenhados em SVG, com `<title>` em cada
-  elemento para descrição acessível.
-- **GitHub Pages** — hospedagem.
+## Para quem programa
 
-Não há build, bundler ou dependência externa: o site é HTML, CSS e JS estáticos.
-
-## Decisões técnicas
-
-- **Sem framework.** O site é essencialmente conteúdo institucional. Um framework
-  adicionaria etapa de build e peso de runtime sem resolver nenhum problema real aqui.
-- **Acessibilidade e movimento.** Todas as animações respeitam
-  `prefers-reduced-motion`, e as imagens usam `loading="lazy"`.
-- **Sem back-end.** Não há formulário que armazene dados nem qualquer integração que
-  exija chave de API — por isso o repositório pode ser público com segurança.
-
-## Como rodar localmente
-
-Clone o repositório:
+[Astro](https://astro.build) com saída estática. Precisa de Node 22.23.4 ou superior.
 
 ```bash
-git clone https://github.com/Taw3s/ENG-PALMAS-SITE.git
-cd ENG-PALMAS-SITE
+npm install
 ```
-
-Como o projeto é estático, basta abrir o `index.html` no navegador.
-
-Para servir por HTTP local (recomendado, porque as View Transitions entre páginas e
-o carregamento dos SVGs se comportam como em produção):
 
 ```bash
-# Python 3
-python -m http.server 8000
+npm run dev
 ```
 
-Depois acesse `http://localhost:8000`.
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Prévia local: mostra todas as obras, com campos vazios como "a confirmar" |
+| `npm run previa` | A mesma prévia, gerada em `dist-previa/` |
+| `npm run build` | Site publicado, em `dist/` |
+| `npm run conferir` | Procura marcadores proibidos e links quebrados em `dist/` |
 
-## Estrutura
+- `src/lib/publicacao.ts`: regra única que decide o que é publicado
+- `src/lib/mapa.ts`: gera o mapa em SVG no build, com a malha do IBGE ([geodata-br](https://github.com/tbrugz/geodata-br))
+- `astro.config.mjs`: endereço do site. Ao comprar o domínio, mude só as duas primeiras constantes
+- `src/dados/obras/exemplo-completo.yaml`: obra fictícia para testar o layout; nunca é publicada
+- [DESIGN.md](DESIGN.md): regras visuais · [docs/BRIEF.md](docs/BRIEF.md): objetivo · [docs/dados-oficiais.md](docs/dados-oficiais.md): fontes
 
-```
-index.html          Página principal: empresa, obras, especialidades, mapa, contato
-obra-*.html         Uma página por obra executada (8 páginas)
-style.css           Folha de estilo única, incluindo estilos de impressão
-*.png / *.jpg       Logo e fotos das obras
-```
+A publicação roda em `.github/workflows/deploy.yml` a cada mudança na `main`. Em **Settings → Pages → Source**, a opção
+precisa ser **GitHub Actions**.
 
 ## Autor
 
-Davi Dantas — [github.com/Taw3s](https://github.com/Taw3s)
+Davi Dantas, [github.com/Taw3s](https://github.com/Taw3s)

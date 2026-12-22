@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/publicacao';
+---
+<Base titulo="Página não encontrada | EngPalmas" descricao="Esta página não existe ou mudou de endereço." indexar={false}>
+  <section class="topo erro"><h1>Página não encontrada</h1><p class="sub">O endereço não existe ou mudou.</p><div class="acoes"><a class="botao" href={url('/')}>Ir para o início</a><a class="tel" href={url('/obras/')}>Ver obras</a></div></section>
+</Base>

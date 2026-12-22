@@ -1,0 +1,34 @@
+# Construção da Praça de Campo Alegre
+# Só o nome é obrigatório. Campo vazio não aparece no site publicado.
+nome: "Construção da Praça de Campo Alegre"
+nome_curto: "Praça de Campo Alegre"   # usado no mapa e nas listas
+cidade: "Paranã"
+local: "Distrito de Campo Alegre"
+categoria: "urbanizacao"   # judiciario, educacao, iluminacao ou urbanizacao
+servicos: [obras-civis]
+
+# confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
+confirmada: true
+# escopo_confirmado: há contrato ou documento para o que está em "escopo". Com true, a obra ganha página.
+escopo_confirmado: true
+# destaque: posição na página inicial (1, 2 ou 3). Vazio, não aparece lá.
+destaque: 3
+
+situacao:   # "em andamento" ou "concluída". Só com confirmação da empresa
+contratante: "Secretaria do Turismo"
+contrato: "000071/2026"
+processo: "2025/87011/000399"
+modalidade: "Concorrência eletrônica"
+assinatura: "19/02/2026"
+# A vigência só aparece no site depois que a situação for preenchida.
+vigencia: "19/02/2027"
+valor: "R$ 1.919.153,63"   # só aparece com publicar_valores: true em empresa.yaml
+area:
+inicio:
+conclusao:
+
+descricao:
+escopo:
+  - "Construção da praça, com espaços de lazer e convívio"
+
+fonte: "https://pncp.gov.br/app/contratos/49942422000175/2026/649"

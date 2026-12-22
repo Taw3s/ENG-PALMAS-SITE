@@ -1,0 +1,46 @@
+# DADOS DA EMPRESA
+# Preencha depois dos dois-pontos. Campo vazio não aparece no site publicado.
+nome: EngPalmas
+razao_social: Engpalmas Soluções Ltda
+cnpj: 38.062.973/0001-28
+situacao_cadastral: Ativa
+fundacao: 12/08/2020
+
+# Com o CREA da empresa preenchido, a página "Habilitação técnica" entra no ar e no menu.
+crea:
+responsavel_tecnico:
+responsavel_titulo:   # exemplo: Engenheiro eletricista
+responsavel_crea:
+
+telefone: (63) 3215-1305
+whatsapp: (63) 98422-2219
+email:
+
+endereco: Quadra 903 Sul (ACSO 91), Alameda 19, QI 15, Lote 11
+bairro: Plano Diretor Sul
+cidade: Palmas
+uf: TO
+cep: 77017-278
+
+# Troque para true só com o aval da empresa: mostra o valor dos contratos.
+publicar_valores: false
+
+servicos:
+  - { id: obras-civis, nome: Obras civis }
+  - { id: subestacoes, nome: "Subestações abrigadas de 34,5 kV" }
+  - { id: iluminacao, nome: Iluminação pública }
+  - { id: projeto, nome: Projeto e execução integrados }
+  - { id: topografia, nome: Levantamento topográfico }
+
+# Atividades do cadastro na Receita Federal
+atividades:
+  - Instalação e manutenção elétrica
+  - Construção de edifícios
+  - Obras de urbanização
+  - Construção e manutenção de redes de energia elétrica
+  - Iluminação em vias públicas
+  - Serviços de engenharia
+  - Topografia
+  - Desenho técnico
+
+atestados:

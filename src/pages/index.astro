@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Desenho from '../components/Desenho.astro';
+import Foto from '../components/Foto.astro';
+import Mapa from '../components/Mapa.astro';
+import { cidadesDoMapa } from '../lib/mapa';
+import { fotosDe } from '../lib/fotos';
+import { curto, linkMapa, linkTel, linkZap, obterEmpresa, obterObras, rotulo, temPagina, url } from '../lib/publicacao';
+const e = await obterEmpresa();
+const obras = await obterObras();
+const cidades = cidadesDoMapa(obras);
+const destaques = obras.filter((o) => o.data.destaque && temPagina(o)).sort((a, b) => a.data.destaque! - b.data.destaque!).slice(0, 3);
+const extenso = ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'][cidades.length] ?? cidades.length;
+const servicos = e.servicos.map((s) => ({ ...s, cidades: [...new Set(cidades.filter((c) => c.obras.some((o) => o.data.servicos.includes(s.id))).map((c) => c.cidade))] }));
+const capa = obras.flatMap((o) => (o.data.exemplo ? [] : fotosDe(o.id).slice(0, 1).map((f) => ({ ...f, o }))))[0];
+---
+<Base inicio titulo="EngPalmas | Obras civis e elétricas no Tocantins" descricao="Reforma, ampliação, iluminação pública e subestações abrigadas de 34,5 kV para o poder público no Tocantins. Empresa de Palmas, fundada em 2020.">
+  <div class="planta-baixa">
+    <div class="tela">
+      <section class="abre">
+        <h1>Obras civis e elétricas para o poder público no Tocantins.</h1>
+        <p class="sub">Reforma, ampliação, iluminação pública e subestações abrigadas de 34,5&nbsp;kV. Empresa de Palmas, fundada em 2020, com sede própria.</p>
+        <div class="acoes">
+          {e.whatsapp && <a class="botao" href={linkZap(e.whatsapp)}>Falar no WhatsApp</a>}
+          {e.telefone && <a class="tel" href={linkTel(e.telefone)}>{e.telefone}</a>}
+        </div>
+      </section>
+      <div class="sala">{capa ? <Foto img={capa.img} alt={capa.legenda ?? capa.o.data.nome} sizes="(min-width:1100px) 50vw, 100vw" principal /> : <Desenho />}</div>
+    </div>
+    <section class="obras" aria-labelledby="t-obras">
+      <div class="loc"><div class="fixo"><h2 id="t-obras">Obras e contratos em {extenso} cidades</h2><Mapa cidades={cidades} sede={e.cidade!} /></div></div>
+      <ol class="passos">
+        {cidades.map((c, i) => (
+          <li data-cidade={c.cidade}><span class="num" aria-hidden="true">{i + 1}</span><div>
+            <h3>{c.cidade}</h3>
+            {c.obras.map((o) => (
+              <div class="item">
+                {curto(o.data) && (temPagina(o) ? <a href={url(`/obras/${o.id}/`)}>{curto(o.data)}</a> : <p>{curto(o.data)}</p>)}
+                {o.data.contratante && <p>{o.data.contratante}</p>}
+                {rotulo(o.data) && <p class="ano">{rotulo(o.data)}</p>}
+              </div>
+            ))}
+          </div></li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  {destaques.length > 0 && (
+    <section class="destaques" aria-labelledby="t-dest">
+      <div class="faixa"><h2 id="t-dest">Obras em destaque</h2><a href={url('/obras/')}>Ver todas as obras</a></div>
+      <div class:list={['salas', `n${destaques.length}`]}>
+        {destaques.map((o, i) => {
+          const f = fotosDe(o.id)[0];
+          return (
+            <article>
+              <div class="quadro">{f ? <Foto img={f.img} alt={f.legenda ?? o.data.nome} sizes="(min-width:1100px) 50vw, 100vw" /> : <Desenho categoria={o.data.categoria} />}</div>
+              <div class="texto">
+                <h3><a href={url(`/obras/${o.id}/`)}>{o.data.nome}</a></h3>
+                <p>{[o.data.cidade, o.data.contratante].filter(Boolean).join('. ')}</p>
+                {rotulo(o.data) && <p class="ano">{rotulo(o.data)}</p>}
+                {i === 0 && o.data.escopo.length > 1 && <ul class="escopo">{o.data.escopo.slice(0, 5).map((t) => <li>{t}</li>)}</ul>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <section class="servicos" id="servicos" aria-labelledby="t-serv">
+    <h2 id="t-serv">Serviços</h2>
+    <ul>{servicos.map((s) => <li><h3>{s.nome}</h3>{s.cidades.length > 0 && <p>{s.cidades.join(', ')}</p>}</li>)}</ul>
+  </section>
+
+  <section class="contato" id="contato" aria-labelledby="t-cont">
+    <div>
+      <h2 id="t-cont">Fale com a EngPalmas</h2>
+      <div class="acoes">
+        {e.whatsapp && <a class="botao" href={linkZap(e.whatsapp)}>Falar no WhatsApp</a>}
+        {e.telefone && <a class="tel" href={linkTel(e.telefone)}>{e.telefone}</a>}
+        {e.email && <a class="tel" href={`mailto:${e.email}`}>{e.email}</a>}
+      </div>
+    </div>
+    <address>{e.endereco}<br />{e.bairro}, {e.cidade}/{e.uf}<br />CEP {e.cep}<br /><a href={linkMapa(e)}>Abrir no Google Maps</a></address>
+  </section>
+</Base>
+
+<script>
+  // O mapa acende cada cidade conforme a rolagem. Sem JavaScript ou com movimento reduzido, fica completo.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const passos = document.querySelectorAll<HTMLElement>('.passos li');
+    const fixo = document.querySelector('.fixo')!;
+    const pequeno = matchMedia('(max-width: 1099px)');
+    const acesas = new Set<string>();
+    const pintar = () => {
+      const ativa = [...passos].filter((p) => acesas.has(p.dataset.cidade!)).pop()?.dataset.cidade;
+      fixo.classList.toggle('rolando', (acesas.size > 0 || pequeno.matches) && acesas.size < passos.length);
+      fixo.querySelectorAll<HTMLElement>('[data-cidade]').forEach((el) => {
+        el.classList.toggle('acesa', acesas.has(el.dataset.cidade!));
+        el.classList.toggle('ativa', el.dataset.cidade === ativa && acesas.size < passos.length);
+      });
+    };
+    const ver = new IntersectionObserver((es) => {
+      for (const x of es) acesas[x.isIntersecting ? 'add' : 'delete']((x.target as HTMLElement).dataset.cidade!);
+      pintar();
+    }, { rootMargin: '100000px 0px -34% 0px' });
+    passos.forEach((p) => ver.observe(p));
+    pequeno.addEventListener('change', pintar);
+    pintar();
+  }
+</script>

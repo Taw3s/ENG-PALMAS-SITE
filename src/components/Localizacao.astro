@@ -1,0 +1,11 @@
+---
+import { ALTURA, LARGURA, contorno, divisas, municipio } from '../lib/mapa';
+interface Props { cidade: string }
+const { cidade } = Astro.props;
+const m = municipio(cidade);
+const dir = m.x < LARGURA * 0.7;
+---
+<svg class="mapa localizacao" viewBox={`-10 -10 ${LARGURA + 170} ${ALTURA + 20}`} role="img" aria-label={`Localização de ${cidade} no mapa do Tocantins`}>
+  <path class="div" d={divisas} /><path class="mun" d={m.d} /><path class="uf" d={contorno} />
+  <g class="ch"><path class="lider" d={`M${m.x} ${m.y}L${LARGURA - 40} ${Math.max(40, m.y - 60)}H${LARGURA + 155}`} /><circle cx={m.x} cy={m.y} r="5" /><text x={LARGURA + 155} y={Math.max(40, m.y - 60) - 9} text-anchor="end"><tspan class="cid">{cidade}</tspan></text></g>
+</svg>
