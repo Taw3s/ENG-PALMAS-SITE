@@ -21,7 +21,7 @@ const comCidade = servicos.filter((s) => s.cidades.length > 0), semCidade = serv
   <ol class="cidades">
     {cidades.map((c, i) => (
       <li data-cidade={c.cidade} data-servicos={[...new Set(c.obras.flatMap((o) => o.data.servicos))].join(' ')}>
-        <span class="num" aria-hidden="true">{i + 1}</span><h3>{c.cidade}</h3><small>{servicos.filter((s) => c.obras.some((o) => o.data.servicos.includes(s.id))).map((s) => s.nome).join(', ')}</small></li>
+        <span class="num" aria-hidden="true">{i + 1}</span><h3>{c.cidade}</h3><small>{servicos.filter((s) => c.obras.some((o) => o.data.servicos.includes(s.id))).map((s, i) => (i ? s.nome[0].toLowerCase() + s.nome.slice(1) : s.nome)).join(', ')}</small></li>
     ))}
   </ol>
   {semCidade.length > 0 && <div class="tambem"><h3>Também fazemos</h3><ul>{semCidade.map((s) => <li>{s.nome}</li>)}</ul></div>}

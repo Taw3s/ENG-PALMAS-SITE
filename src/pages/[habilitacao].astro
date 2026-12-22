@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Campo from '../components/Campo.astro';
-import { FALTA, obterEmpresa, obterObras, temHabilitacao } from '../lib/publicacao';
+import { FALTA, obterEmpresa, obterObras, situacaoCnpj, temHabilitacao } from '../lib/publicacao';
 // Só existe no site publicado quando há CNPJ e CREA em src/dados/empresa.yaml.
 export async function getStaticPaths() {
   return temHabilitacao(await obterEmpresa()) ? [{ params: { habilitacao: 'habilitacao-tecnica' } }] : [];
@@ -14,7 +14,7 @@ const contratos = obras.filter((o) => o.data.contrato);
   <div class="habil">
     <div class="topo"><h1>Habilitação técnica</h1><button class="botao imprimir" type="button" hidden>Imprimir ou salvar em PDF</button></div>
     <section><h2>Dados cadastrais</h2><dl class="ficha">
-      <Campo nome="Razão social" valor={e.razao_social} /><Campo nome="CNPJ" valor={e.cnpj} /><Campo nome="Situação cadastral" valor={e.situacao_cadastral} /><Campo nome="Abertura" valor={e.fundacao} />
+      <Campo nome="Razão social" valor={e.razao_social} /><Campo nome="CNPJ" valor={e.cnpj} /><Campo nome="Situação cadastral" valor={situacaoCnpj(e)} /><Campo nome="Abertura" valor={e.fundacao} />
       <Campo nome="Endereço" valor={[e.endereco, e.bairro, `${e.cidade}/${e.uf}`, `CEP ${e.cep}`].join(', ')} /><Campo nome="Telefone" valor={e.telefone} /><Campo nome="E-mail" valor={e.email} /></dl></section>
     <section><h2>Registro profissional</h2><dl class="ficha">
       <Campo nome="CREA da empresa" valor={e.crea} /><Campo nome="Responsável técnico" valor={e.responsavel_tecnico} /><Campo nome="Título" valor={e.responsavel_titulo} /><Campo nome="CREA do responsável" valor={e.responsavel_crea} /></dl></section>

@@ -16,6 +16,7 @@ const obras = defineCollection({
     cidade: texto,
     local: texto,
     categoria: z.preprocess(vazio, z.enum(['judiciario', 'educacao', 'iluminacao', 'urbanizacao']).optional()),
+    desenho: z.preprocess(vazio, z.enum(['guarita']).optional()),
     servicos: lista,
     confirmada: simNao,
     escopo_confirmado: simNao,
@@ -42,7 +43,7 @@ const empresa = defineCollection({
   loader: glob({ pattern: 'empresa.yaml', base: './src/dados' }),
   schema: z.object({
     nome: z.string(),
-    razao_social: texto, cnpj: texto, situacao_cadastral: texto, fundacao: texto,
+    razao_social: texto, cnpj: texto, situacao_cadastral: texto, situacao_consultada_em: texto, fundacao: texto,
     crea: texto, responsavel_tecnico: texto, responsavel_titulo: texto, responsavel_crea: texto,
     telefone: texto, whatsapp: texto, email: texto,
     endereco: texto, bairro: texto, cidade: texto, uf: texto, cep: texto,

@@ -14,7 +14,7 @@ const destaques = obras.filter((o) => o.data.destaque && temPagina(o)).sort((a, 
         const f = fotosDe(o.id)[0];
         return (
           <article>
-            <div class="quadro">{f ? <Foto img={f.img} alt={f.legenda ?? o.data.nome} sizes="(min-width:1100px) 50vw, 100vw" /> : <Desenho categoria={o.data.categoria} />}</div>
+            <div class="quadro">{f ? <Foto img={f.img} alt={f.legenda ?? o.data.nome} sizes="(min-width:1100px) 50vw, 100vw" /> : <Desenho categoria={o.data.desenho ?? o.data.categoria} />}</div>
             <div class="texto">
               <h3><a href={url(`/obras/${o.id}/`)}>{o.data.nome}</a></h3>
               <p>{[o.data.cidade, o.data.contratante].filter(Boolean).join('. ')}</p>

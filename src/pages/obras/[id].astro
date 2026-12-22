@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Campo from '../../components/Campo.astro';
 import Desenho from '../../components/Desenho.astro';
+import Falar from '../../components/Falar.astro';
 import Foto from '../../components/Foto.astro';
 import Localizacao from '../../components/Localizacao.astro';
 import { fotosDe } from '../../lib/fotos';
@@ -13,7 +14,8 @@ export async function getStaticPaths() {
 const { obra, proxima } = Astro.props;
 const d = obra.data;
 const fotos = fotosDe(obra.id);
-const { publicar_valores } = await obterEmpresa();
+const { publicar_valores, servicos } = await obterEmpresa();
+const tipos = servicos.filter((s) => d.servicos.includes(s.id)).map((s, i) => (i ? s.nome[0].toLowerCase() + s.nome.slice(1) : s.nome)).join(' e ');
 const situacao = d.situacao && d.situacao[0].toUpperCase() + d.situacao.slice(1);
 const vigencia = d.vigencia && (d.situacao || FALTA) ? `Até ${d.vigencia}` : undefined;
 const resumo = [d.nome + (d.cidade && !d.nome.includes(d.cidade) ? `, em ${d.cidade}` : ''), d.contratante, rotulo(d)].filter(Boolean).join('. ') + '.';
@@ -24,14 +26,14 @@ const resumo = [d.nome + (d.cidade && !d.nome.includes(d.cidade) ? `, em ${d.cid
       <p class="onde">{[d.local, d.cidade && `${d.cidade}/TO`].filter(Boolean).join(', ')}</p></div>
     {fotos[0] && <figure class="capa"><Foto img={fotos[0].img} alt={fotos[0].legenda ?? d.nome} sizes="100vw" principal />{fotos[0].legenda && <figcaption>{fotos[0].legenda}</figcaption>}</figure>}
     <div class:list={['corpo', { 'com-foto': fotos.length > 0 }]}>
-      <div class="visual">{d.cidade && <Localizacao cidade={d.cidade} />}{!fotos.length && <Desenho categoria={d.categoria} />}</div>
+      <div class="visual">{d.cidade && <Localizacao cidade={d.cidade} />}{!fotos.length && <Desenho categoria={d.desenho ?? d.categoria} />}</div>
       <div class="dados">
         {d.descricao && <p class="descricao">{d.descricao}</p>}
         {(d.escopo.length > 0 || FALTA) && <section><h2>{d.situacao === 'concluída' ? 'O que foi executado' : 'O que o contrato prevê'}</h2>
           {d.escopo.length ? <ul class="escopo">{d.escopo.map((t) => <li>{t}</li>)}</ul> : <p class="falta">{FALTA}</p>}</section>}
         <section><h2>Ficha da obra</h2>
           <dl class="ficha">
-            <Campo nome="Contratante" valor={d.contratante} /><Campo nome="Contrato" valor={d.contrato} /><Campo nome="Processo" valor={d.processo} />
+            <Campo nome="Serviços" valor={tipos || undefined} /><Campo nome="Contratante" valor={d.contratante} /><Campo nome="Contrato" valor={d.contrato} /><Campo nome="Processo" valor={d.processo} />
             <Campo nome="Modalidade" valor={d.modalidade} /><Campo nome="Assinatura" valor={d.assinatura} /><Campo nome="Vigência" valor={vigencia} />
             <Campo nome="Situação" valor={situacao} /><Campo nome="Início" valor={d.inicio} /><Campo nome="Conclusão" valor={d.conclusao} /><Campo nome="Área" valor={d.area} />
             {publicar_valores && <Campo nome="Valor do contrato" valor={d.valor} />}
@@ -41,6 +43,7 @@ const resumo = [d.nome + (d.cidade && !d.nome.includes(d.cidade) ? `, em ${d.cid
       </div>
     </div>
     {fotos.length > 1 && <ul class="galeria">{fotos.slice(1).map((f, i) => <li><figure><Foto img={f.img} alt={f.legenda ?? `${d.nome}, foto ${i + 2}`} sizes="(min-width:700px) 50vw, 100vw" />{f.legenda && <figcaption>{f.legenda}</figcaption>}</figure></li>)}</ul>}
+    <Falar obra={`${d.nome_curto ?? d.nome}${d.cidade ? `, ${d.cidade}` : ''}`} />
     {proxima && <a class="proxima" href={url(`/obras/${proxima.id}/`)}><span>Próxima obra</span><b>{proxima.data.nome}</b></a>}
   </article>
 </Base>

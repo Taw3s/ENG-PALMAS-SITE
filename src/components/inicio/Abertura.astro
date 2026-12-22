@@ -7,12 +7,12 @@ import { cidadesDoMapa } from '../../lib/mapa';
 import { curto, linkTel, linkZap, obterEmpresa, obterObras, rotulo, temPagina, url } from '../../lib/publicacao';
 const e = await obterEmpresa();
 const obras = await obterObras();
-const cidades = cidadesDoMapa(obras).map((c) => ({ ...c, categoria: c.obras.find((o) => o.data.categoria)?.data.categoria }));
+const cidades = cidadesDoMapa(obras).map((c) => ({ ...c, categoria: c.obras.map((o) => o.data.desenho ?? o.data.categoria).find(Boolean) }));
 const capa = obras.flatMap((o) => (o.data.exemplo ? [] : fotosDe(o.id).slice(0, 1).map((f) => ({ ...f, o }))))[0];
 const passo = 1344 / cidades.length;
 const xs = cidades.map((_, i) => Math.round(52 + i * passo));
 const escala = Math.min(1, passo / 149);
-const fio = (y: number, dx: number) => [52 - passo, ...xs, 52 + 1344, 52 + 1344 + passo].map((x, i, a) => (i ? `Q${(a[i - 1] + x) / 2 + dx} ${y + 26} ${x + dx} ${y}` : `M${x + dx} ${y}`)).join('');
+const fio = (y: number, dx: number) => [52 - passo, ...xs, 52 + 1344 + passo].map((x, i, a) => (i ? `Q${(a[i - 1] + x) / 2 + dx} ${y + 26} ${x + dx} ${y}` : `M${x + dx} ${y}`)).join('');
 ---
 <section class="noite">
   <div class="abre-c">

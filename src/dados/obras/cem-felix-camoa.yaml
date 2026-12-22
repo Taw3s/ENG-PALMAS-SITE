@@ -5,7 +5,8 @@ nome_curto: "Reforma do CEM Félix Camoa"   # usado no mapa e nas listas
 cidade: "Porto Nacional"
 local: "Av. Tocantins, Bairro Vila Nova"
 categoria: "educacao"   # judiciario, educacao, iluminacao ou urbanizacao
-servicos: [obras-civis]
+desenho: guarita   # troca o desenho da categoria; o contrato não prevê salas de aula
+servicos: [obras-civis, eletrica]
 
 # confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
 confirmada: true
@@ -15,7 +16,7 @@ escopo_confirmado: true
 destaque: 2
 
 situacao:   # "em andamento" ou "concluída". Só com confirmação da empresa
-contratante: "Secretaria da Educação, Juventude e Esportes"
+contratante: "Secretaria da Educação, Juventude e Esportes do Estado do Tocantins"
 contrato: "005/2026"
 processo: "2025/27000/011413"
 modalidade: "Concorrência eletrônica"

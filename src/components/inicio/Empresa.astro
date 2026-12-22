@@ -1,8 +1,8 @@
 ---
-import { obterEmpresa } from '../../lib/publicacao';
+import { obterEmpresa, situacaoCnpj } from '../../lib/publicacao';
 const e = await obterEmpresa();
 const dadosEmpresa = [
-  ['Razão social', e.razao_social], ['CNPJ', e.cnpj], ['Situação', e.situacao_cadastral], ['Fundação', e.fundacao], ['CREA', e.crea],
+  ['Razão social', e.razao_social], ['CNPJ', e.cnpj], ['Situação do CNPJ', situacaoCnpj(e)], ['Fundação', e.fundacao], ['CREA', e.crea],
   ['Responsável técnico', [e.responsavel_tecnico, e.responsavel_titulo, e.responsavel_crea && `CREA ${e.responsavel_crea}`].filter(Boolean).join(', ')],
   ['Sede', e.cidade && `Própria, em ${e.cidade}/${e.uf}`],
 ].filter(([, v]) => v);

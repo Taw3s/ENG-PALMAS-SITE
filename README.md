@@ -32,6 +32,7 @@ Se o texto tiver dois-pontos ou `#`, coloque entre aspas: `descricao: "Etapa 1: 
 | `escopo_confirmado: true` e `escopo` preenchido | A obra ganha página própria. Sem isso, fica só na lista |
 | `destaque: 1` | Posição na página inicial (1, 2 ou 3) |
 | `situacao: concluída` | Troca "Contrato de 2026" por "Obra concluída" e passa a mostrar a vigência. Aceita também `em andamento` |
+| `desenho: guarita` | Troca o desenho da categoria por guarita e passarela. Para obra em escola sem salas de aula |
 | `crea` em `empresa.yaml` | Coloca a página "Habilitação técnica" no ar e no menu |
 | `publicar_valores: true` em `empresa.yaml` | Mostra o valor dos contratos |
 

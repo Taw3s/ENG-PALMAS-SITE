@@ -15,7 +15,7 @@ escopo_confirmado: true
 destaque: 3
 
 situacao:   # "em andamento" ou "concluída". Só com confirmação da empresa
-contratante: "Secretaria do Turismo"
+contratante: "Secretaria do Turismo do Estado do Tocantins"
 contrato: "000071/2026"
 processo: "2025/87011/000399"
 modalidade: "Concorrência eletrônica"

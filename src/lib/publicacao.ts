@@ -33,6 +33,10 @@ export function rotulo(o: Obra['data']): string | undefined {
 /** Nome curto; se o nome só repete a cidade ("Obra em Ananás"), não há o que acrescentar. */
 export const curto = (o: Obra['data']) => o.nome_curto ?? (o.nome === `Obra em ${o.cidade}` ? undefined : o.nome);
 
+/** Situação no CNPJ, sempre com a data em que foi conferida. */
+export const situacaoCnpj = (e: { situacao_cadastral?: string; situacao_consultada_em?: string }) =>
+  e.situacao_cadastral && e.situacao_cadastral + (e.situacao_consultada_em ? `, em consulta de ${e.situacao_consultada_em}` : '');
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /** Todo link interno passa por aqui, para respeitar o endereço base. */
 export const url = (caminho = '/') => `${base}${caminho.startsWith('/') ? '' : '/'}${caminho}`;

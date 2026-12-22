@@ -23,6 +23,15 @@ const arv = [[70, 60], [130, 50], [70, 190], [130, 200], [550, 50], [610, 60], [
       <path pathLength="1" class="fino" d="M190 80H140A50 50 0 0 0 190 130M490 80H540A50 50 0 0 1 490 130M290 230V180A50 50 0 0 1 340 230M390 230V180A50 50 0 0 0 340 230M250 48H430V72H250zM300 48V72M380 48V72" />
       <path pathLength="1" class="fino" d="M240 108H320M360 108H440M240 124H320M360 124H440M240 140H320M360 140H440M240 156H320M360 156H440" /><path class="cheio" d="M182 12h16v16h-16zM482 12h16v16h-16zM182 222h16v16h-16zM482 222h16v16h-16z" />
     </svg>
+  ) : categoria === 'guarita' ? (
+    <svg viewBox="0 0 680 250" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+      <path class="eixo" d="M40 0V250M170 0V250M0 125H680" />
+      <path pathLength="1" class="par" d="M0 20H40V70H170V180H40V230H0M40 70V96M40 146V180" /><path pathLength="1" class="med" d="M74 70H136M74 180H136M170 92V120" />
+      <path pathLength="1" class="fino" d="M40 96H-10A50 50 0 0 0 40 146M190 82H680M190 168H680M190 82V168M290 82V168M390 82V168M490 82V168M590 82V168M190 125H680" />
+      {[190, 290, 390, 490, 590].map((x) => <path class="cheio" d={`M${x - 6} 76h12v12h-12zM${x - 6} 162h12v12h-12z`} />)}
+      <path pathLength="1" class="med" d="M250 8H410V52H250Z" />{[276, 312, 348, 384].map((x) => <circle pathLength="1" class="fino" cx={x} cy="30" r="13" />)}
+      <path class="cheio" d="M32 62h16v16H32zM162 62h16v16h-16zM32 172h16v16H32zM162 172h16v16h-16z" />
+    </svg>
   ) : categoria === 'educacao' ? (
     <svg viewBox="0 0 680 250" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
       <path class="eixo" d="M20 0V250M240 0V250M460 0V250M0 176H680" /><path pathLength="1" class="par" d="M20 176V20H680M240 20V176M460 20V176M20 176H48M98 176H268M318 176H488M538 176H680M0 238H680" />

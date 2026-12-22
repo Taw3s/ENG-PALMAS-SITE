@@ -8,7 +8,7 @@ categoria:   # judiciario, educacao, iluminacao ou urbanizacao
 servicos: []
 
 # confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
-confirmada: true
+confirmada: false   # fora do site até a empresa dizer o que foi feito
 # escopo_confirmado: há contrato ou documento para o que está em "escopo". Com true, a obra ganha página.
 escopo_confirmado: false
 # destaque: posição na página inicial (1, 2 ou 3). Vazio, não aparece lá.

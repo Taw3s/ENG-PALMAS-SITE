@@ -4,6 +4,7 @@ nome: EngPalmas
 razao_social: Engpalmas Soluções Ltda
 cnpj: 38.062.973/0001-28
 situacao_cadastral: Ativa
+situacao_consultada_em: 22/12/2026   # atualize ao conferir o CNPJ de novo
 fundacao: 12/08/2020
 
 # Com o CREA da empresa preenchido, a página "Habilitação técnica" entra no ar e no menu.
@@ -27,6 +28,7 @@ publicar_valores: false
 
 servicos:
   - { id: obras-civis, nome: Obras civis }
+  - { id: eletrica, nome: Instalações elétricas }
   - { id: subestacoes, nome: "Subestações abrigadas de 34,5 kV" }
   - { id: iluminacao, nome: Iluminação pública }
   - { id: projeto, nome: Projeto e execução integrados }

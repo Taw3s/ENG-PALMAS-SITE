@@ -5,7 +5,7 @@ nome_curto:   # usado no mapa e nas listas
 cidade: "Araguaína"
 local: "Avenida Tocantins, 410, Setor Barros"
 categoria: "educacao"   # judiciario, educacao, iluminacao ou urbanizacao
-servicos: [obras-civis]
+servicos: [obras-civis, eletrica]
 
 # confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
 confirmada: true
@@ -15,7 +15,7 @@ escopo_confirmado: true
 destaque: 1
 
 situacao:   # "em andamento" ou "concluída". Só com confirmação da empresa
-contratante: "Secretaria da Educação, Juventude e Esportes"
+contratante: "Secretaria da Educação, Juventude e Esportes do Estado do Tocantins"
 contrato: "003/2026"
 processo: "2025/27000/001254"
 modalidade: "Concorrência eletrônica"

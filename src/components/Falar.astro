@@ -1,0 +1,14 @@
+---
+// Chamada de contato das páginas internas. Com "obra", a mensagem do WhatsApp já diz qual é.
+import { linkTel, linkZap, obterEmpresa } from '../lib/publicacao';
+interface Props { obra?: string }
+const { obra } = Astro.props;
+const e = await obterEmpresa();
+---
+{(e.whatsapp || e.telefone) && <section class="falar" aria-labelledby="t-falar">
+  <h2 id="t-falar">Fale com a EngPalmas</h2>
+  <div class="acoes">
+    {e.whatsapp && <a class="botao" href={linkZap(e.whatsapp, obra && `Olá, vi no site da EngPalmas a obra "${obra}" e gostaria de conversar.`)}>Falar no WhatsApp</a>}
+    {e.telefone && <a class="tel" href={linkTel(e.telefone)}>{e.telefone}</a>}
+  </div>
+</section>}
