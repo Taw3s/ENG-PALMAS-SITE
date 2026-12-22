@@ -1,20 +1,35 @@
 ---
-import { fotosDe } from '../../lib/fotos';
+// Um poste aceso por cidade, de norte a sul, iluminando o tipo de obra contratada ali.
+import Predio from '../Predio.astro';
 import Foto from '../Foto.astro';
-import Panorama from '../Panorama.astro';
-import { linkTel, linkZap, obterEmpresa, obterObras } from '../../lib/publicacao';
+import { fotosDe } from '../../lib/fotos';
+import { cidadesDoMapa } from '../../lib/mapa';
+import { curto, linkTel, linkZap, obterEmpresa, obterObras, rotulo, temPagina, url } from '../../lib/publicacao';
 const e = await obterEmpresa();
 const obras = await obterObras();
+const cidades = cidadesDoMapa(obras).map((c) => ({ ...c, categoria: c.obras.find((o) => o.data.categoria)?.data.categoria }));
 const capa = obras.flatMap((o) => (o.data.exemplo ? [] : fotosDe(o.id).slice(0, 1).map((f) => ({ ...f, o }))))[0];
+const passo = 1344 / cidades.length;
+const xs = cidades.map((_, i) => Math.round(52 + i * passo));
+const escala = Math.min(1, passo / 149);
+const fio = (y: number, dx: number) => [52 - passo, ...xs, 52 + 1344, 52 + 1344 + passo].map((x, i, a) => (i ? `Q${(a[i - 1] + x) / 2 + dx} ${y + 26} ${x + dx} ${y}` : `M${x + dx} ${y}`)).join('');
 ---
-<section class="abre">
-  <h1>Obras civis e elétricas para o poder público no Tocantins.</h1>
-  <div>
+<section class="noite">
+  <div class="abre-c">
+    <h1>Obras civis e elétricas para o poder público no Tocantins.</h1>
+    <div>{capa && <div class="foto-capa"><Foto img={capa.img} alt={capa.legenda ?? capa.o.data.nome} sizes="(min-width:1100px) 34vw, 100vw" principal /></div>}
     <p class="sub">Reforma, ampliação e iluminação pública. Empresa de Palmas, fundada em 2020, com sede própria.</p>
     <div class="acoes">
       {e.whatsapp && <a class="botao" href={linkZap(e.whatsapp)}>Falar no WhatsApp</a>}
       {e.telefone && <a class="tel" href={linkTel(e.telefone)}>{e.telefone}</a>}
-    </div>
+    </div></div>
   </div>
+  <svg class="rede" viewBox="0 60 1440 320" aria-hidden="true">
+    <defs><linearGradient id="luz" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb877" stop-opacity=".6" /><stop offset="1" stop-color="#ffb877" stop-opacity="0" /></linearGradient></defs>
+    <path class="fio" d={fio(108, -22)} /><path class="fio" d={fio(104, 0)} /><path class="fio" d={fio(108, 22)} />
+    {xs.map((x, i) => <g style={`--i:${i}`}><g transform={`translate(${x + 14 * escala} 372) scale(${escala})`}><Predio categoria={cidades[i].categoria} /></g><path class="cone" d={`M${x + 34} 158l70 214h-140z`} /><ellipse class="poca" cx={x + 34} cy="372" rx="66" ry="9" /><path class="haste" d={`M${x} 96V372M${x - 30} 116h60M${x} 158q6 -12 26 -8`} /><path class="iso" d={`M${x - 22} 108v8M${x} 104v8M${x + 22} 108v8`} /><path class="lamp" d={`M${x + 24} 148h20l3 8h-24z`} /></g>)}
+    <path class="chao" d="M0 372H1440V460H0Z" />
+  </svg>
+  <ol class="postes" style={`--n:${cidades.length}`}>{cidades.map((c, i) => <li style={`--i:${i}`}>{c.categoria && c.categoria !== 'iluminacao' && <svg class="mini" viewBox="-4 -96 126 98" aria-hidden="true"><Predio categoria={c.categoria} /></svg>}<h2>{c.cidade}</h2>{c.obras.map((o) => <p>{curto(o.data) && (temPagina(o) ? <a href={url(`/obras/${o.id}/`)}>{curto(o.data)}</a> : curto(o.data))}{rotulo(o.data) && <span class="ano">{rotulo(o.data)}</span>}</p>)}</li>)}</ol>
+  <small class="nota">Desenho ilustrativo</small>
 </section>
-<div class="cena">{capa ? <Foto img={capa.img} alt={capa.legenda ?? capa.o.data.nome} sizes="100vw" principal /> : <Panorama />}</div>

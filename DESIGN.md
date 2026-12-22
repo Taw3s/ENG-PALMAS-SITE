@@ -1,53 +1,51 @@
-# Direção visual: prancha técnica
+# Direção visual: noturna
 
-Escolhida pelo dono em 2026-12-22 entre três versões. O site é desenhado como uma folha de projeto: paredes, salas,
-chamadas e carimbo. Os valores vivem em `src/styles/global.css`.
+Escolhida pelo dono em 22/12/2026, depois de ver as versões completas A (prancha), B (editorial) e C (noturna).
+A cena é uma rua à noite: um poste aceso por cidade, de norte a sul. Cada poste ilumina o tipo de obra contratada ali
+(escola, fórum, praça). Isso é obrigatório: sem os prédios, o site parece o de uma firma só de iluminação.
+Os valores vivem em `src/styles/global.css`.
 
 ## Cores
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--papel` | `#eef2f1` | Fundo de tudo |
-| `--papel2` | `#dfe7e6` | Cidade ainda apagada no mapa, fundo ao passar o mouse |
-| `--tinta` | `#12303a` | Texto, paredes, botão principal, seção de contato |
-| `--tinta2` | `#3d5963` | Texto secundário |
-| `--traco` | `#8aa3a8` | Linhas finas, eixos, divisas. Nunca em texto |
-| `--lar` | `#ff5700` | Marca: logo, cidades acesas, pilares. Não usar em texto pequeno sobre o papel |
-| `--lart` | `#b83b00` | Laranja para texto e estados de foco |
-
-O laranja vivo marca só o que é obra ou estrutura. Se tudo for laranja, o mapa deixa de funcionar.
+| `--papel` | `#152344` | Fundo geral |
+| `--papel2` | `#263c69` | Cidade apagada no mapa, fundo ao passar o mouse |
+| `--chao` | `#0e1830` | Faixas mais escuras: cidades, números, contato, rodapé. Texto sobre laranja |
+| `--tinta` | `#f4f1ea` | Texto |
+| `--tinta2` | `#b9c4de` | Texto secundário |
+| `--linha`, `--traco` | `#3f568a`, `#5b70a3` | Linhas e eixos. Nunca em texto |
+| `--luz` | `#ffb877` | Luz: lâmpadas, janelas, cidades acesas, ano do contrato, números |
+| `--lar` | `#ff5700` | Marca e ação: logo, botão, filtro escolhido. Não usar em texto pequeno |
 
 ## Tipografia
 
-Uma família: **Saira** variável, hospedada no próprio site.
-- Título principal: peso 650, largura 80%, entrelinha 1,02. `clamp(2.2rem, 4.5vw, 4.4rem)`
-- Títulos de seção: peso 650, largura 88%
-- Texto: 17 px, peso 400, entrelinha 1,5. Números sempre tabulares
-- Títulos em uma cor só e alinhados à esquerda
+Uma família: **Overpass**, hospedada no próprio site, nos pesos 400, 600 e 800.
+- Títulos: peso 800, espaçamento de -0,02 em, alinhados à esquerda
+- Texto: 17 px, entrelinha 1,5. Números sempre tabulares
 
-## Paredes e espaços
+## Espaços
 
-- Parede: `--par`, 9 px no computador e 7 px no celular. Separa salas, isto é, assuntos diferentes
-- Linha fina: 1 px. Separa itens do mesmo assunto
-- Recuo interno: 32 px no computador, 18 px no celular
-- Sem sombra, sem canto arredondado, sem cartão solto. Salas de tamanhos diferentes, não grade de cartões iguais
-- O carimbo fecha toda página. Não fica preso na tela
+- Linha de 1 px separa assuntos. Faixas `--papel` e `--chao` marcam a mudança de seção
+- Recuo lateral: 3,33% da largura no computador, 20 px no celular
+- Só botões são arredondados. Sem sombra e sem cartão solto
+- Na impressão, tudo volta a fundo branco e texto preto
 
 ## Página inicial
 
-Um assunto por faixa: abertura, desenho ou foto larga, números, o que fazemos e onde (mapa), obras em destaque,
-a empresa e contato. No mapa entra só o nome da cidade; obra e contrato ficam na lista ao lado.
+Um assunto por faixa: abertura com a rua, números, o que fazemos e onde (mapa), obras em destaque, a empresa e contato.
+Obra e contrato de cada cidade ficam sob os postes; ao lado do mapa entram só cidade e serviço.
 Cada número da faixa é contado a partir dos dados, nunca digitado.
 
 ## Desenhos
 
-SVG genérico por categoria (`src/components/Desenho.astro`), sempre com o rótulo "Desenho ilustrativo".
+SVG genérico por categoria (`src/components/Desenho.astro` e `Predio.astro`), sempre com o rótulo "Desenho ilustrativo".
 Foto real da obra substitui o desenho automaticamente. Imagem de IA nunca representa obra, equipe ou sede.
 
 ## Movimento
 
-O movimento imita o ato de desenhar, e cada peça entra uma vez só.
-- Na abertura, o desenho se traça em cerca de 1,5 s
+O movimento é luz acendendo, e cada peça entra uma vez só.
+- Na abertura, os postes acendem de norte a sul, com as janelas dos prédios, em cerca de 2 s
 - O mapa acende as cidades de norte a sul quando aparece na tela; escolher um serviço acende só as dele
 - Passar o mouse numa cidade da lista destaca a chamada dela no mapa
 - Texto nunca espera animação. Sem contador de números, sem blocos deslizando

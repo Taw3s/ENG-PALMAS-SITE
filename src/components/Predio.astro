@@ -1,0 +1,8 @@
+---
+// Silhueta genérica por tipo de obra, desenhada sobre o chão (y = 0). Não representa obra real.
+interface Props { categoria?: string }
+const { categoria } = Astro.props;
+---
+{categoria === 'educacao' && <g class="predio"><path class="massa" d="M4 0V-58H114V0Z" /><path class="telha" d="M-2 -58H120M8 -64H110" />{[12, 30, 70, 88].map((x) => <path class="janela" d={`M${x} -44h13v14h-13z`} />)}<path class="porta" d="M50 0V-36H64V0" /><path class="telha" d="M104 -64V-92" /><path class="bandeira" d="M104 -92h15v9h-15z" /></g>}
+{categoria === 'judiciario' && <g class="predio"><path class="massa" d="M8 0V-66H110V0Z" /><path class="massa" d="M2 -66L59 -90L116 -66Z" /><path class="telha" d="M2 -66H116M20 0V-66M39 0V-66M79 0V-66M98 0V-66M0 0H118" /><path class="janela" d="M50 0V-42H68V0Z" /></g>}
+{categoria === 'urbanizacao' && <g class="predio"><circle class="massa" cx="18" cy="-44" r="19" /><circle class="massa" cx="98" cy="-50" r="22" /><path class="telha" d="M18 0V-44M98 0V-50M44 -12H76M48 0V-12M72 0V-12M44 -22H76" /></g>}

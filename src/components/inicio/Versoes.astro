@@ -1,8 +1,0 @@
----
-// Barra para alternar as versões de teste. Só aparece na prévia.
-import { BETA, url } from '../../lib/publicacao';
-interface Props { atual: string }
-const { atual } = Astro.props;
-const versoes = [['A', 'Prancha', '/'], ['B', 'Editorial', '/beta/b/'], ['C', 'Noturna', '/beta/c/']];
----
-{BETA && <nav class="versoes" aria-label="Comparar versões">{versoes.map(([v, n, c]) => <a href={url(c)} aria-current={v === atual ? 'page' : undefined}>{v}. {n}</a>)}</nav>}

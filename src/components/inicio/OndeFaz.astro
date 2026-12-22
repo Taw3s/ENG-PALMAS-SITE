@@ -1,34 +1,28 @@
 ---
 import Mapa from '../Mapa.astro';
 import { cidadesDoMapa } from '../../lib/mapa';
-import { curto, obterEmpresa, obterObras, rotulo, temPagina, url } from '../../lib/publicacao';
-interface Props { filtros?: boolean; compacta?: boolean }
-const { filtros = false, compacta = false } = Astro.props;
+import { obterEmpresa, obterObras } from '../../lib/publicacao';
 const e = await obterEmpresa();
 const obras = await obterObras();
 const cidades = cidadesDoMapa(obras);
 const servicos = e.servicos.map((s) => ({ ...s, cidades: [...new Set(cidades.filter((c) => c.obras.some((o) => o.data.servicos.includes(s.id))).map((c) => c.cidade))] }));
 const comCidade = servicos.filter((s) => s.cidades.length > 0), semCidade = servicos.filter((s) => s.cidades.length === 0);
 ---
-<section class:list={['onde-faz', { compacta }]} id={filtros ? 'servicos' : 'onde'} aria-labelledby="t-onde">
+<section class="onde-faz" id="servicos" aria-labelledby="t-onde">
   <div class="lado">
-    <h2 id="t-onde">{filtros ? 'O que fazemos e onde' : 'Onde atuamos'}</h2>
-    {filtros && <><div class="filtros" role="group" aria-label="Mostrar cidades por serviço" hidden>
+    <h2 id="t-onde">O que fazemos e onde</h2>
+    <div class="filtros" role="group" aria-label="Mostrar cidades por serviço" hidden>
       <button type="button" data-servico="" aria-pressed="true">Todas <span>{cidades.length}</span></button>
       {comCidade.map((s) => <button type="button" data-servico={s.id} aria-pressed="false">{s.nome} <span>{s.cidades.length}</span></button>)}
     </div>
-    <p class="oculto" role="status" id="aviso-filtro"></p></>}
+    <p class="oculto" role="status" id="aviso-filtro"></p>
   </div>
   <div class="quadro-mapa"><Mapa cidades={cidades} sede={e.cidade!} /></div>
   <ol class="cidades">
     {cidades.map((c, i) => (
       <li data-cidade={c.cidade} data-servicos={[...new Set(c.obras.flatMap((o) => o.data.servicos))].join(' ')}>
-        <span class="num" aria-hidden="true">{i + 1}</span><h3>{c.cidade}</h3>
-        <div>{c.obras.map((o) => (
-          <p>{curto(o.data) && (temPagina(o) ? <a href={url(`/obras/${o.id}/`)}>{curto(o.data)}</a> : curto(o.data))} {rotulo(o.data) && <span class="ano">{rotulo(o.data)}</span>}</p>
-        ))}</div>
-      </li>
+        <span class="num" aria-hidden="true">{i + 1}</span><h3>{c.cidade}</h3><small>{servicos.filter((s) => c.obras.some((o) => o.data.servicos.includes(s.id))).map((s) => s.nome).join(', ')}</small></li>
     ))}
   </ol>
-  {filtros && semCidade.length > 0 && <div class="tambem"><h3>Também fazemos</h3><ul>{semCidade.map((s) => <li>{s.nome}</li>)}</ul></div>}
+  {semCidade.length > 0 && <div class="tambem"><h3>Também fazemos</h3><ul>{semCidade.map((s) => <li>{s.nome}</li>)}</ul></div>}
 </section>

@@ -1,10 +1,12 @@
 ---
 import '../styles/global.css';
-import saira from '@fontsource-variable/saira/files/saira-latin-standard-normal.woff2?url';
+import f400 from '@fontsource/overpass/files/overpass-latin-400-normal.woff2?url';
+import f600 from '@fontsource/overpass/files/overpass-latin-600-normal.woff2?url';
+import f800 from '@fontsource/overpass/files/overpass-latin-800-normal.woff2?url';
 import Logo from '../components/Logo.astro';
 import { PREVIA, linkTel, obterEmpresa, temHabilitacao, url } from '../lib/publicacao';
-interface Props { titulo: string; descricao: string; inicio?: boolean; indexar?: boolean; tema?: string }
-const { titulo, descricao, inicio = false, indexar = true, tema } = Astro.props;
+interface Props { titulo: string; descricao: string; inicio?: boolean; indexar?: boolean }
+const { titulo, descricao, inicio = false, indexar = true } = Astro.props;
 const e = await obterEmpresa();
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (c: string) => new URL(url(c), Astro.site).href;
@@ -19,6 +21,7 @@ const dados = {
   address: { '@type': 'PostalAddress', streetAddress: [e.endereco, e.bairro].filter(Boolean).join(', '), addressLocality: e.cidade, addressRegion: e.uf, postalCode: e.cep, addressCountry: 'BR' },
 };
 const enderecoCurto = [e.endereco, e.cidade && `${e.cidade}/${e.uf}`].filter(Boolean).join(', ').replace(' (ACSO 91)', '');
+const fontes = [[400, f400], [600, f600], [800, f800]].map(([p, f]) => `@font-face{font-family:Overpass;src:url(${f}) format("woff2");font-weight:${p};font-display:swap}`).join('');
 const aqui = Astro.url.pathname;
 ---
 <!doctype html>
@@ -27,18 +30,18 @@ const aqui = Astro.url.pathname;
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{titulo}</title><meta name="description" content={descricao} />
     {indexar && !PREVIA ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#eef2f1" />
+    <meta name="theme-color" content="#152344" />
     <link rel="icon" href={url('/logo.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={url('/icone-180.png')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
-    <link rel="preload" href={saira} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={f800} as="font" type="font/woff2" crossorigin /><link rel="preload" href={f400} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" /><meta property="og:site_name" content={e.nome} />
     <meta property="og:title" content={titulo} /><meta property="og:description" content={descricao} /><meta property="og:url" content={canonica} />
     <meta property="og:image" content={abs('/compartilhar.png')} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="EngPalmas: obras civis e elétricas para o poder público no Tocantins" />
     <meta name="twitter:card" content="summary_large_image" />
     {inicio && <script is:inline type="application/ld+json" set:html={JSON.stringify(dados)} />}
-    <style is:inline set:html={`@font-face{font-family:Saira;src:url(${saira}) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}`}></style>
+    <style is:inline set:html={fontes}></style>
   </head>
-  <body class:list={[{ inicio }, tema]}>
+  <body class:list={{ inicio }}>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     {PREVIA && <p class="aviso">Prévia: mostra campos vazios e obras não confirmadas. Não publicar.</p>}
     <div class="folha" id="topo">

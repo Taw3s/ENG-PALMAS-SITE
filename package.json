@@ -9,13 +9,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "previa": "PREVIA=1 astro build --outDir dist-previa",
-    "beta": "BETA=1 astro build --outDir dist-beta",
     "preview": "astro preview",
     "conferir": "node scripts/conferir.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/saira": "^5.3.1",
+    "@fontsource/overpass": "^5.3.1",
     "astro": "^7.5.3",
     "d3-geo": "^3.1.2",
     "sharp": "^0.35.6",
