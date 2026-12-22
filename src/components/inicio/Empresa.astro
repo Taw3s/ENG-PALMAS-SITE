@@ -1,5 +1,5 @@
 ---
-import { obterEmpresa, situacaoCnpj } from '../../lib/publicacao';
+import { linkZap, obterEmpresa, situacaoCnpj } from '../../lib/publicacao';
 const e = await obterEmpresa();
 const dadosEmpresa = [
   ['Razão social', e.razao_social], ['CNPJ', e.cnpj], ['Situação do CNPJ', situacaoCnpj(e)], ['Fundação', e.fundacao], ['CREA', e.crea],
@@ -10,7 +10,8 @@ const dadosEmpresa = [
 <section class="empresa" id="empresa" aria-labelledby="t-emp">
   <div>
     <h2 id="t-emp">A empresa</h2>
-    <dl class="ficha">{dadosEmpresa.map(([t, v]) => <div><dt>{t}</dt><dd>{v}</dd></div>)}</dl>
+    <dl class="ficha">{dadosEmpresa.map(([t, v]) => <div><dt>{t}</dt><dd>{v}</dd></div>)}
+      {e.documentos && <div><dt>Documentação técnica</dt><dd>{e.documentos}{e.whatsapp && <>. <a href={linkZap(e.whatsapp, 'Olá, vi o site da EngPalmas e gostaria de receber o registro no CREA e os atestados.')}>Pedir pelo WhatsApp</a></>}</dd></div>}</dl>
   </div>
   {e.atividades.length > 0 && <div><h2>Atividades registradas no CNPJ</h2><ul class="escopo">{e.atividades.map((a) => <li>{a}</li>)}</ul></div>}
 </section>

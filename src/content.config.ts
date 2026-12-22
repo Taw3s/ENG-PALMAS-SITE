@@ -45,7 +45,7 @@ const empresa = defineCollection({
   schema: z.object({
     nome: z.string(),
     razao_social: texto, cnpj: texto, situacao_cadastral: texto, situacao_consultada_em: texto, fundacao: texto,
-    crea: texto, responsavel_tecnico: texto, responsavel_titulo: texto, responsavel_crea: texto,
+    crea: texto, responsavel_tecnico: texto, responsavel_titulo: texto, responsavel_crea: texto, documentos: texto,
     telefone: texto, whatsapp: texto, email: texto,
     endereco: texto, bairro: texto, cidade: texto, uf: texto, cep: texto,
     publicar_valores: simNao,

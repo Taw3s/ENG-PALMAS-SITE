@@ -8,10 +8,13 @@ situacao_consultada_em: 22/12/2026   # atualize ao conferir o CNPJ de novo
 fundacao: 12/08/2020
 
 # Com o CREA da empresa preenchido, a página "Habilitação técnica" entra no ar e no menu.
+# A empresa pediu em 22/12/2026 para não publicar o número. Não preencha sem autorização dela.
 crea:
 responsavel_tecnico:
 responsavel_titulo:   # exemplo: Engenheiro eletricista
 responsavel_crea:
+# Frase mostrada em "A empresa", com link para pedir pelo WhatsApp. Vazio, não aparece.
+documentos: Registro no CREA e atestados enviados sob solicitação
 
 telefone: (63) 3215-1305
 whatsapp: (63) 98422-2219

@@ -35,6 +35,7 @@ Se o texto tiver dois-pontos ou `#`, coloque entre aspas: `descricao: "Etapa 1: 
 | `desenho: guarita` | Troca o desenho da categoria por guarita e passarela. Para obra em escola sem salas de aula |
 | `cliente: particular` | Mostra a obra em "Para cliente particular", na página inicial |
 | `crea` em `empresa.yaml` | Coloca a página "Habilitação técnica" no ar e no menu |
+| `documentos` em `empresa.yaml` | Frase sobre CREA e atestados em "A empresa". Vazio, some |
 | `publicar_valores: true` em `empresa.yaml` | Mostra o valor dos contratos |
 
 ## Como adicionar fotos a uma obra
