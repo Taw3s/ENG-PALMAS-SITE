@@ -1,7 +1,7 @@
 # Brief: novo site da EngPalmas
 
-Decidido em entrevista (método `grill-me`) em 2026-12-22. Itens com **(padrão)** foram definidos
-por quem escreveu o brief e podem ser trocados pelo dono do projeto.
+Aprovado pelo dono do projeto em 2026-12-22, após entrevista (método `grill-me`). Itens com
+**(padrão)** foram propostos por quem escreveu o brief e podem ser trocados pelo dono.
 
 ## 1. Objetivo
 
@@ -10,7 +10,7 @@ Não é um site para atrair cliente residencial.
 
 Em menos de um minuto, no celular, o visitante precisa responder:
 1. O que a EngPalmas executa?
-2. Onde já executou?
+2. Onde tem obras e contratos?
 3. A empresa é regular e tem responsável técnico?
 4. Como falo com ela?
 
@@ -53,7 +53,7 @@ divergência com o site antigo, vale o contrato.**
 | Praça de Campo Alegre | Paranã | Urbanização | Contrato de 2026; não estava no site antigo |
 | Iluminação da ciclovia da Av. Pará | Guaraí | Iluminação pública | Imprensa; confirmar antes de publicar |
 | Iluminação pública | Miranorte, Monte do Carmo, Nova Rosalândia | Iluminação pública | Só o site antigo |
-| Obra a identificar | Ananás | Desconhecida | Só o site antigo |
+| Obra em Ananás (tipo a identificar) | Ananás | Desconhecida | Só o site antigo |
 
 **Cuidados**
 - Os contratos dos fóruns são de **reforma e ampliação**. Não repetir "construção civil completa" nem
@@ -102,7 +102,7 @@ Construir **3 versões da primeira tela**, em celular e desktop, com o mesmo tex
 As três precisam funcionar sem foto, ter lugar para receber fotos depois e diferir em composição e tipografia, não só em cor. **Parar e esperar a escolha.**
 Depois dela, registrar cores, fontes, espaçamentos e regras em `DESIGN.md`.
 
-**Momento principal:** o mapa do Tocantins acende cada cidade atendida conforme a rolagem, com o nome
+**Momento principal:** o mapa do Tocantins acende cada cidade com obra ou contrato conforme a rolagem, com o nome
 da obra ao lado. O resto do movimento é discreto. Sem 3D. O mapa mostra 9 cidades, e Guaraí entra se for confirmada. Com `prefers-reduced-motion` ou sem JavaScript,
 aparece pronto e completo.
 
