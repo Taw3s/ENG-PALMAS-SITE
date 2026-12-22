@@ -30,41 +30,45 @@ Em menos de um minuto, no celular, o visitante precisa responder:
 ## 3. Conteúdo disponível
 
 **Empresa**
-- Nome: EngPalmas, em Palmas/TO
-- CNPJ: 38.062.973/0001-28 (informado pelo dono; dígitos verificadores corretos; cadastro ainda não consultado)
+- Nome: EngPalmas. Razão social: Engpalmas Soluções Ltda. CNPJ: 38.062.973/0001-28
+- Fundada em 12/08/2020
 - Telefone (63) 3215-1305 e WhatsApp (63) 98422-2219
-- Endereço: Qd. 903 Sul, Alameda 19, QD 15, Lote 11, Plano Diretor Sul. Sede própria (confirmado)
+- Endereço: Quadra 903 Sul (ACSO 91), Alameda 19, QI 15, Lote 11, Plano Diretor Sul, CEP 77017-278.
+  Sede própria (confirmado). O site antigo dizia "QD 15"; o cadastro diz "QI 15"
 - Logo: `logoENG.png` (500×500; vetorizar em SVG e comparar com o original)
 - Serviços: obras civis, subestações abrigadas de 34,5 kV, iluminação pública, projeto e execução
   integrados, levantamento topográfico
 
 **Obras**
 
-| Obra | Cidade | Categoria | Escopo no site antigo |
+Contratante, objeto, datas e fontes estão em [dados-oficiais.md](dados-oficiais.md). **Em caso de
+divergência com o site antigo, vale o contrato.**
+
+| Obra | Cidade | Categoria | Base |
 |---|---|---|---|
-| Fórum de Natividade | Natividade | Judiciário | Construção civil completa e subestação abrigada de 34,5 kV |
-| Fórum de Goiatins | Goiatins | Judiciário | Obra civil e elétrica, baixa e média tensão |
-| CEM Félix Camoa | Porto Nacional | Educação | Sem informação |
-| Escola Estadual Henrique Cirqueira Amori | Desconhecida | Educação | Sem informação |
-| Iluminação pública | Miranorte | Iluminação pública | Sem informação |
-| Iluminação pública | Monte do Carmo | Iluminação pública | Sem informação |
-| Iluminação pública | Nova Rosalândia | Iluminação pública | Sem informação |
-| Obra a identificar | Ananás | Desconhecida | Sem informação |
+| Reforma e ampliação do Fórum de Natividade | Natividade | Judiciário | Contrato de 2025 |
+| Reforma e ampliação do Fórum de Goiatins | Goiatins | Judiciário | Contrato de 2025 |
+| Reforma do CEM Félix Camoa | Porto Nacional | Educação | Contrato de 2026 |
+| Reforma e ampliação da Escola Estadual Henrique Cirqueira **Amorim** | Araguaína | Educação | Contrato de 2026 |
+| Praça de Campo Alegre | Paranã | Urbanização | Contrato de 2026; não estava no site antigo |
+| Iluminação da ciclovia da Av. Pará | Guaraí | Iluminação pública | Imprensa; confirmar antes de publicar |
+| Iluminação pública | Miranorte, Monte do Carmo, Nova Rosalândia | Iluminação pública | Só o site antigo |
+| Obra a identificar | Ananás | Desconhecida | Só o site antigo |
 
-**A confirmar antes de publicar** (não impede a construção)
-- Os dois escopos acima e a grafia do nome da escola
-- **Em nome de qual empresa cada obra foi executada, e em que ano.** Se foi por outra empresa ou
-  como subcontratada, o texto precisa dizer isso
-- As coordenadas da sede no site antigo, que não foram conferidas
+**Cuidados**
+- Os contratos dos fóruns são de **reforma e ampliação**. Não repetir "construção civil completa" nem
+  "subestação abrigada de 34,5 kV" como escopo deles sem documento.
+- Nenhuma obra recebe "concluída" ou "em andamento" sem confirmação. Até lá, usar "Contrato de 2025" ou
+  "Contrato de 2026".
+- Não publicar valores de contrato sem o aval da empresa. **(padrão)**
 
-**A empresa vai enviar depois**
+**A empresa vai enviar depois** (não impede a construção)
 - CREA da empresa, nome e CREA do responsável técnico
-- Fotos próprias, com o nome da obra em cada uma
-- Cidade da escola e descrição da obra de Ananás
-- Se houver: contratos ou atestados (órgão, objeto, área, prazo) e e-mail
+- Situação de cada obra e fotos próprias, com o nome da obra em cada uma
+- Descrição da obra de Ananás, das três de iluminação e confirmação de Guaraí
+- Se houver: atestados e e-mail
 
-Pesquisar pelo CNPJ, em fontes oficiais: razão social, situação, fundação, CEP e contratos (PNCP).
-Registrar a fonte de cada dado. Se a rede da sessão bloquear a consulta, seguir sem ela.
+As coordenadas da sede no site antigo não foram conferidas.
 
 ## 4. Páginas
 
@@ -77,9 +81,8 @@ Registrar a fonte de cada dado. Se a rede da sessão bloquear a consulta, seguir
 4. **Habilitação técnica**: dados cadastrais, CREA, responsável técnico, serviços e obras. Precisa
    imprimir bem em A4. Construir já; só entra no ar e no menu com CNPJ e CREA.
 
-Hoje nenhuma obra tem escopo confirmado. Se isso não mudar, a home publicada mostra o mapa e a lista,
-sem a seção de destaques, e o layout precisa continuar parecendo completo. Testar os dois estados:
-com os dados de hoje e com uma obra de exemplo completa, que nunca é publicada.
+As cinco obras com contrato no PNCP já podem ter página publicada. As outras ficam só na lista. Testar
+o layout em dois estados: com os dados de hoje e com uma obra de exemplo completa, que nunca é publicada.
 
 ## 5. Direção visual
 
@@ -100,8 +103,7 @@ As três precisam funcionar sem foto, ter lugar para receber fotos depois e dife
 Depois dela, registrar cores, fontes, espaçamentos e regras em `DESIGN.md`.
 
 **Momento principal:** o mapa do Tocantins acende cada cidade atendida conforme a rolagem, com o nome
-da obra ao lado. O resto do movimento é discreto. Sem 3D. O mapa mostra 7 cidades e não inclui a
-escola enquanto a cidade dela for desconhecida. Com `prefers-reduced-motion` ou sem JavaScript,
+da obra ao lado. O resto do movimento é discreto. Sem 3D. O mapa mostra 9 cidades, e Guaraí entra se for confirmada. Com `prefers-reduced-motion` ou sem JavaScript,
 aparece pronto e completo.
 
 ## 6. Texto
@@ -136,7 +138,7 @@ instalar. Lista completa em [pesquisa-repositorios.md](pesquisa-repositorios.md)
 
 ## 8. Etapas
 
-1. Pesquisar com o CNPJ. Não esperar os dados que faltam.
+1. Ler `docs/dados-oficiais.md`. Não esperar os dados que faltam.
 2. Criar as 3 versões da primeira tela. **Parar para a escolha.**
 3. Escrever `DESIGN.md`, montar a base em Astro, os dados e o mapa.
 4. Construir todas as páginas e revisar por capturas de tela.
