@@ -7,34 +7,34 @@ const arv = [[70, 60], [130, 50], [70, 190], [130, 200], [550, 50], [610, 60], [
 <div class="desenho">
   {categoria === 'iluminacao' ? (
     <svg viewBox="0 0 680 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path class="eixo" d="M130 0V250M340 0V250M550 0V250" /><path class="par" d="M0 226H680" />
-      {[130, 340, 550].map((x) => <><path class="med" d={`M${x} 222V44Q${x + 2} 30 ${x + 40} 34`} /><path class="cheio" d={`M${x + 36} 29h34l5 11h-39z`} /><path class="fino" d={`M${x + 42} 42L${x - 12} 220M${x + 68} 42L${x + 122} 220`} /></>)}
+      <path class="eixo" d="M130 0V250M340 0V250M550 0V250" /><path pathLength="1" class="par" d="M0 226H680" />
+      {[130, 340, 550].map((x) => <><path pathLength="1" class="med" d={`M${x} 222V44Q${x + 2} 30 ${x + 40} 34`} /><path class="cheio" d={`M${x + 36} 29h34l5 11h-39z`} /><path pathLength="1" class="fino" d={`M${x + 42} 42L${x - 12} 220M${x + 68} 42L${x + 122} 220`} /></>)}
     </svg>
   ) : categoria === 'urbanizacao' ? (
     <svg viewBox="0 0 680 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="eixo" d="M340 0V250M0 125H680" /><path class="par" d="M18 18H290M390 18H662V95M662 155V232H390M290 232H18V155M18 95V18" />
-      <path class="med" d="M18 95H252M18 155H252M428 95H662M428 155H662M310 18V42M370 18V42M310 232V208M370 232V208" /><circle class="med" cx="340" cy="125" r="88" /><circle class="fino" cx="340" cy="125" r="52" /><circle class="cheio" cx="340" cy="125" r="15" />
-      {arv.map(([x, y]) => <><circle class="fino" cx={x} cy={y} r="24" /><circle class="cheio" cx={x} cy={y} r="4" /></>)}
-      <path class="fino" d="M190 84h46v8h-46zM190 158h46v8h-46zM444 84h46v8h-46zM444 158h46v8h-46z" />
+      <path class="eixo" d="M340 0V250M0 125H680" /><path pathLength="1" class="par" d="M18 18H290M390 18H662V95M662 155V232H390M290 232H18V155M18 95V18" />
+      <path pathLength="1" class="med" d="M18 95H252M18 155H252M428 95H662M428 155H662M310 18V42M370 18V42M310 232V208M370 232V208" /><circle pathLength="1" class="med" cx="340" cy="125" r="88" /><circle pathLength="1" class="fino" cx="340" cy="125" r="52" /><circle class="cheio" cx="340" cy="125" r="15" />
+      {arv.map(([x, y]) => <><circle pathLength="1" class="fino" cx={x} cy={y} r="24" /><circle class="cheio" cx={x} cy={y} r="4" /></>)}
+      <path pathLength="1" class="fino" d="M190 84h46v8h-46zM190 158h46v8h-46zM444 84h46v8h-46zM444 158h46v8h-46z" />
     </svg>
   ) : categoria === 'judiciario' ? (
     <svg viewBox="0 0 680 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="eixo" d="M190 0V250M490 0V250M0 125H680" /><path class="par" d="M20 20H660V230H390M290 230H20V20M190 20V80M190 130V230M490 20V80M490 130V230M20 125H140M540 125H660" />
-      <path class="fino" d="M190 80H140A50 50 0 0 0 190 130M490 80H540A50 50 0 0 1 490 130M290 230V180A50 50 0 0 1 340 230M390 230V180A50 50 0 0 0 340 230M250 48H430V72H250zM300 48V72M380 48V72" />
-      <path class="fino" d="M240 108H320M360 108H440M240 124H320M360 124H440M240 140H320M360 140H440M240 156H320M360 156H440" /><path class="cheio" d="M182 12h16v16h-16zM482 12h16v16h-16zM182 222h16v16h-16zM482 222h16v16h-16z" />
+      <path class="eixo" d="M190 0V250M490 0V250M0 125H680" /><path pathLength="1" class="par" d="M20 20H660V230H390M290 230H20V20M190 20V80M190 130V230M490 20V80M490 130V230M20 125H140M540 125H660" />
+      <path pathLength="1" class="fino" d="M190 80H140A50 50 0 0 0 190 130M490 80H540A50 50 0 0 1 490 130M290 230V180A50 50 0 0 1 340 230M390 230V180A50 50 0 0 0 340 230M250 48H430V72H250zM300 48V72M380 48V72" />
+      <path pathLength="1" class="fino" d="M240 108H320M360 108H440M240 124H320M360 124H440M240 140H320M360 140H440M240 156H320M360 156H440" /><path class="cheio" d="M182 12h16v16h-16zM482 12h16v16h-16zM182 222h16v16h-16zM482 222h16v16h-16z" />
     </svg>
   ) : categoria === 'educacao' ? (
     <svg viewBox="0 0 680 250" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
-      <path class="eixo" d="M20 0V250M240 0V250M460 0V250M0 176H680" /><path class="par" d="M20 176V20H680M240 20V176M460 20V176M20 176H48M98 176H268M318 176H488M538 176H680M0 238H680" />
-      <path class="fino" d="M48 176V126A50 50 0 0 1 98 176M268 176V126A50 50 0 0 1 318 176M488 176V126A50 50 0 0 1 538 176" />
-      {[0, 220, 440].map((x) => <><path class="med" d={`M${x + 90} 32H${x + 170}`} />{[0, 1, 2, 3].flatMap((c) => [0, 1, 2].map((l) => <path class="fino" d={`M${x + 112 + c * 28} ${56 + l * 32}h17v12h-17zM${x + 117 + c * 28} ${71 + l * 32}h7`} />))}</>)}
+      <path class="eixo" d="M20 0V250M240 0V250M460 0V250M0 176H680" /><path pathLength="1" class="par" d="M20 176V20H680M240 20V176M460 20V176M20 176H48M98 176H268M318 176H488M538 176H680M0 238H680" />
+      <path pathLength="1" class="fino" d="M48 176V126A50 50 0 0 1 98 176M268 176V126A50 50 0 0 1 318 176M488 176V126A50 50 0 0 1 538 176" />
+      {[0, 220, 440].map((x) => <><path pathLength="1" class="med" d={`M${x + 90} 32H${x + 170}`} />{[0, 1, 2, 3].flatMap((c) => [0, 1, 2].map((l) => <path pathLength="1" class="fino" d={`M${x + 112 + c * 28} ${56 + l * 32}h17v12h-17zM${x + 117 + c * 28} ${71 + l * 32}h7`} />))}</>)}
       <path class="cheio" d="M12 12h16v16H12zM232 12h16v16h-16zM452 12h16v16h-16zM12 168h16v16H12zM232 168h16v16h-16zM452 168h16v16h-16z" />
     </svg>
   ) : (
     <svg viewBox="0 0 680 250" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
       <path class="eixo" d="M60 0V250M250 0V250M440 0V250M630 0V250M0 60H680M0 190H680" />
-      <path class="par" d="M0 60H100M150 60H330M380 60H520M570 60H680M250 0V60M440 0V60M0 190H40M90 190H250M250 190V250M300 190H440V250M440 190H480M530 190H680" />
-      <path class="fino" d="M100 60V10A50 50 0 0 1 150 60M330 60V10A50 50 0 0 1 380 60M520 60V10A50 50 0 0 1 570 60M40 190V240A50 50 0 0 0 90 190M250 190V240A50 50 0 0 0 300 190M480 190V240A50 50 0 0 0 530 190M160 198V250M178 198V250M196 198V250M214 198V250M232 198V250M142 224H242" />
+      <path pathLength="1" class="par" d="M0 60H100M150 60H330M380 60H520M570 60H680M250 0V60M440 0V60M0 190H40M90 190H250M250 190V250M300 190H440V250M440 190H480M530 190H680" />
+      <path pathLength="1" class="fino" d="M100 60V10A50 50 0 0 1 150 60M330 60V10A50 50 0 0 1 380 60M520 60V10A50 50 0 0 1 570 60M40 190V240A50 50 0 0 0 90 190M250 190V240A50 50 0 0 0 300 190M480 190V240A50 50 0 0 0 530 190M160 198V250M178 198V250M196 198V250M214 198V250M232 198V250M142 224H242" />
       <path class="cheio" d="M52 52h16v16H52zM242 52h16v16h-16zM432 52h16v16h-16zM622 52h16v16h-16zM52 182h16v16H52zM242 182h16v16h-16zM432 182h16v16h-16zM622 182h16v16h-16z" />
     </svg>
   )}

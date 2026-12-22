@@ -46,8 +46,11 @@ Foto real da obra substitui o desenho automaticamente. Imagem de IA nunca repres
 
 ## Movimento
 
-Um momento só: na página inicial, escolher um serviço acende no mapa as cidades dele.
-- Na abertura, no computador, as linhas de chamada se desenham uma vez (0,7 s)
+O movimento imita o ato de desenhar, e cada peça entra uma vez só.
+- Na abertura, o desenho se traça em cerca de 1,5 s
+- O mapa acende as cidades de norte a sul quando aparece na tela; escolher um serviço acende só as dele
+- Passar o mouse numa cidade da lista destaca a chamada dela no mapa
+- Texto nunca espera animação. Sem contador de números, sem blocos deslizando
 - Curva `cubic-bezier(.23, 1, .32, 1)`
 - Sem JavaScript, os botões somem e mapa e lista aparecem completos
 - Nada mais se move, além de estados de botão e link

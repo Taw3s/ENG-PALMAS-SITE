@@ -1,0 +1,60 @@
+---
+// Três estruturas da página inicial com as mesmas peças. A publicada é a 2; as outras só existem na prévia (src/pages/beta).
+import Base from '../../layouts/Base.astro';
+import Abertura from './Abertura.astro';
+import Contato from './Contato.astro';
+import Destaques from './Destaques.astro';
+import Empresa from './Empresa.astro';
+import Fatos from './Fatos.astro';
+import OndeFaz from './OndeFaz.astro';
+import Servicos from './Servicos.astro';
+import { BETA, url } from '../../lib/publicacao';
+interface Props { versao?: 1 | 2 | 3 }
+const { versao = 2 } = Astro.props;
+---
+<Base inicio indexar={versao === 2 && !BETA} titulo="EngPalmas | Obras civis e elétricas no Tocantins" descricao="Reforma, ampliação e iluminação pública para o poder público no Tocantins. Empresa de Palmas, fundada em 2020.">
+  {BETA && <nav class="versoes" aria-label="Comparar versões">Versão de teste: {[1, 2, 3].map((v) => <a href={url(v === 2 ? '/' : `/beta/${v}/`)} aria-current={v === versao ? 'page' : undefined}>{v}</a>)}</nav>}
+  {versao === 1 && <><Abertura dividida /><Fatos /><Servicos /><Destaques /><OndeFaz /><Empresa /><Contato /></>}
+  {versao === 2 && <><Abertura /><Fatos /><OndeFaz filtros /><Destaques /><Empresa /><Contato /></>}
+  {versao === 3 && <><Abertura semCena /><Destaques /><Fatos /><Servicos /><Empresa /><div class="fecho"><OndeFaz compacta /><Contato /></div></>}
+</Base>
+
+<script>
+  const secao = document.querySelector<HTMLElement>('.onde-faz')!;
+  const linhas = [...secao.querySelectorAll<HTMLElement>('.cidades li')];
+  const noMapa = [...secao.querySelectorAll<SVGElement>('.mapa [data-cidade]')];
+
+  // Escolher um serviço acende no mapa só as cidades dele. Sem JavaScript, mapa e lista ficam completos.
+  const filtros = secao.querySelector<HTMLElement>('.filtros');
+  if (filtros) {
+    filtros.hidden = false;
+    filtros.addEventListener('click', (ev) => {
+      const botao = (ev.target as HTMLElement).closest('button');
+      if (!botao) return;
+      const id = botao.dataset.servico!;
+      filtros.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+      const acesas = new Set(linhas.filter((l) => !id || l.dataset.servicos!.split(' ').includes(id)).map((l) => l.dataset.cidade!));
+      linhas.forEach((l) => (l.hidden = !acesas.has(l.dataset.cidade!)));
+      secao.classList.toggle('filtrando', Boolean(id));
+      noMapa.forEach((el) => el.classList.toggle('acesa', acesas.has(el.dataset.cidade!)));
+      secao.querySelector('#aviso-filtro')!.textContent = `${acesas.size} cidades: ${[...acesas].join(', ')}`;
+    });
+  }
+
+  // Passar o mouse numa cidade da lista destaca a chamada dela no mapa.
+  const apontar = (cidade?: string) => noMapa.forEach((el) => el.classList.toggle('ativa', el.dataset.cidade === cidade));
+  linhas.forEach((l) => {
+    for (const t of ['pointerenter', 'focusin']) l.addEventListener(t, () => apontar(l.dataset.cidade));
+    for (const t of ['pointerleave', 'focusout']) l.addEventListener(t, () => apontar());
+  });
+
+  // Desenhos e mapa entram uma vez, quando aparecem na tela. Textos nunca ficam escondidos.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ver = new IntersectionObserver((es) => {
+      for (const x of es) if (x.isIntersecting) { x.target.classList.replace('espera', 'entra'); ver.unobserve(x.target); }
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.quadro .desenho, .quadro-mapa').forEach((el) => {
+      if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add('espera'); ver.observe(el); }
+    });
+  }
+</script>

@@ -1,0 +1,29 @@
+---
+import { fotosDe } from '../../lib/fotos';
+import Foto from '../Foto.astro';
+import Desenho from '../Desenho.astro';
+import { obterObras, rotulo, temPagina, url } from '../../lib/publicacao';
+const obras = await obterObras();
+const destaques = obras.filter((o) => o.data.destaque && temPagina(o)).sort((a, b) => a.data.destaque! - b.data.destaque!).slice(0, 3);
+---
+{destaques.length > 0 && (
+  <section class="destaques" aria-labelledby="t-dest">
+    <div class="faixa"><h2 id="t-dest">Obras em destaque</h2><a href={url('/obras/')}>Ver todas as obras</a></div>
+    <div class:list={['salas', `n${destaques.length}`]}>
+      {destaques.map((o, i) => {
+        const f = fotosDe(o.id)[0];
+        return (
+          <article>
+            <div class="quadro">{f ? <Foto img={f.img} alt={f.legenda ?? o.data.nome} sizes="(min-width:1100px) 50vw, 100vw" /> : <Desenho categoria={o.data.categoria} />}</div>
+            <div class="texto">
+              <h3><a href={url(`/obras/${o.id}/`)}>{o.data.nome}</a></h3>
+              <p>{[o.data.cidade, o.data.contratante].filter(Boolean).join('. ')}</p>
+              {rotulo(o.data) && <p class="ano">{rotulo(o.data)}</p>}
+              {i === 0 && o.data.escopo.length > 1 && <ul class="escopo">{o.data.escopo.slice(0, 5).map((t) => <li>{t}</li>)}</ul>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+)}

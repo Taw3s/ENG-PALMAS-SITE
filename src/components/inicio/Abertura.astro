@@ -1,0 +1,24 @@
+---
+import { fotosDe } from '../../lib/fotos';
+import Foto from '../Foto.astro';
+import Panorama from '../Panorama.astro';
+import { linkTel, linkZap, obterEmpresa, obterObras } from '../../lib/publicacao';
+interface Props { dividida?: boolean; semCena?: boolean }
+const { dividida = false, semCena = false } = Astro.props;
+const e = await obterEmpresa();
+const obras = await obterObras();
+const capa = obras.flatMap((o) => (o.data.exemplo ? [] : fotosDe(o.id).slice(0, 1).map((f) => ({ ...f, o }))))[0];
+---
+<div class:list={["abertura", { dividida }]}>
+<section class="abre">
+  <h1>Obras civis e elétricas para o poder público no Tocantins.</h1>
+  <div>
+    <p class="sub">Reforma, ampliação e iluminação pública. Empresa de Palmas, fundada em 2020, com sede própria.</p>
+    <div class="acoes">
+      {e.whatsapp && <a class="botao" href={linkZap(e.whatsapp)}>Falar no WhatsApp</a>}
+      {e.telefone && <a class="tel" href={linkTel(e.telefone)}>{e.telefone}</a>}
+    </div>
+  </div>
+</section>
+{!semCena && <div class="cena">{capa ? <Foto img={capa.img} alt={capa.legenda ?? capa.o.data.nome} sizes={dividida ? '(min-width:1100px) 55vw, 100vw' : '100vw'} principal /> : <Panorama foco={dividida} />}</div>}
+</div>

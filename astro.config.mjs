@@ -10,5 +10,5 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   output: 'static',
-  integrations: [sitemap({ filter: (pagina) => !pagina.endsWith('/404/') })],
+  integrations: [sitemap({ filter: (pagina) => !pagina.endsWith('/404/') && !pagina.includes('/beta/') })],
 });

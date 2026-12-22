@@ -4,6 +4,8 @@ export type Obra = CollectionEntry<'obras'>;
 
 /** Prévia: `npm run dev` ou `npm run previa`. O site publicado (`npm run build`) nunca é prévia. */
 export const PREVIA = import.meta.env.DEV || process.env.PREVIA === '1';
+/** Versões de teste da página inicial: só na prévia da Vercel ou com BETA=1, nunca no site publicado. */
+export const BETA = import.meta.env.DEV || process.env.BETA === '1' || process.env.VERCEL_ENV === 'preview';
 export const FALTA = PREVIA ? 'a confirmar' : undefined;
 
 /** REGRA ÚNICA de publicação de uma obra. */

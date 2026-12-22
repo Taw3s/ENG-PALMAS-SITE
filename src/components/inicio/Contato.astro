@@ -1,0 +1,15 @@
+---
+import { linkMapa, linkTel, linkZap, obterEmpresa } from '../../lib/publicacao';
+const e = await obterEmpresa();
+---
+<section class="contato" id="contato" aria-labelledby="t-cont">
+  <div>
+    <h2 id="t-cont">Fale com a EngPalmas</h2>
+    <div class="acoes">
+      {e.whatsapp && <a class="botao" href={linkZap(e.whatsapp)}>Falar no WhatsApp</a>}
+      {e.telefone && <a class="tel" href={linkTel(e.telefone)}>{e.telefone}</a>}
+      {e.email && <a class="tel" href={`mailto:${e.email}`}>{e.email}</a>}
+    </div>
+  </div>
+  <address>{e.endereco}<br />{e.bairro}, {e.cidade}/{e.uf}<br />CEP {e.cep}<br /><a href={linkMapa(e)}>Abrir no Google Maps</a></address>
+</section>

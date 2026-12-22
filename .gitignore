@@ -50,6 +50,7 @@ node_modules/
 yarn.lock
 dist/
 dist-previa/
+dist-beta/
 .astro/
 build/
 

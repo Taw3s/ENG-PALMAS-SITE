@@ -1,0 +1,13 @@
+---
+import { cidadesDoMapa } from '../../lib/mapa';
+import { obterEmpresa, obterObras } from '../../lib/publicacao';
+const e = await obterEmpresa();
+const obras = await obterObras();
+const cidades = cidadesDoMapa(obras);
+const noPortal = obras.filter((o) => !o.data.exemplo && o.data.contrato && o.data.fonte?.startsWith('https://pncp.gov.br/')).length;
+---
+<ul class="fatos">
+  {noPortal > 0 && <li><b>{noPortal}</b> {noPortal === 1 ? 'contrato' : 'contratos'} no Portal Nacional de Contratações Públicas</li>}
+  <li><b>{cidades.length}</b> cidades com obra ou contrato</li>
+  {e.fundacao && <li><b>{e.fundacao.slice(-4)}</b> ano de fundação, em Palmas</li>}
+</ul>
