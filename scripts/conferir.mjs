@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 const D = 'dist'; const erros = [];
 const arquivos = fs.readdirSync(D, { recursive: true }).map(String).filter((f) => fs.statSync(path.join(D, f)).isFile());
-const base = fs.readFileSync('astro.config.mjs', 'utf8').match(/const BASE = '([^']*)'/)?.[1].replace(/\/$/, '') ?? '';
+const base = process.env.HOSPEDAGEM === 'vercel' ? '' : fs.readFileSync('astro.config.mjs', 'utf8').match(/const BASE = '([^']*)'/)?.[1].replace(/\/$/, '') ?? '';
 for (const f of arquivos) {
   if (!/\.(html|css|js|xml|svg)$/.test(f)) continue;
   const t = fs.readFileSync(path.join(D, f), 'utf8');

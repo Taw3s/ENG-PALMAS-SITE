@@ -6,9 +6,13 @@ import sitemap from '@astrojs/sitemap';
 const SITE = 'https://taw3s.github.io';
 const BASE = '/ENG-PALMAS-SITE';
 
+// Na Vercel o site fica na raiz do endereço, sem a pasta do GitHub Pages (ver vercel.json).
+const naVercel = process.env.HOSPEDAGEM === 'vercel';
+const enderecoVercel = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'engpalmas-site-nine.vercel.app'}`;
+
 export default defineConfig({
-  site: SITE,
-  base: BASE,
+  site: naVercel ? enderecoVercel : SITE,
+  base: naVercel ? '/' : BASE,
   output: 'static',
   integrations: [sitemap({ filter: (pagina) => !pagina.endsWith('/404/') })],
 });
