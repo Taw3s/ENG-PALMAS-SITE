@@ -125,6 +125,7 @@ aparece pronto e completo.
   O resultado é SVG; o GeoJSON não vai para o navegador.
 - Fotos em AVIF/WebP com vários tamanhos e metadados removidos. Fontes hospedadas no próprio site.
 - Animação com CSS e `IntersectionObserver`. GSAP só se a direção escolhida exigir.
+- **Atualização de 22/12/2026: o dono escolheu a Vercel como endereço oficial.** O que segue sobre GitHub Pages não vale mais.
 - GitHub Pages com a action oficial do Astro. `site: 'https://taw3s.github.io'` e
   `base: '/ENG-PALMAS-SITE'`, ambos em um só lugar, para trocar fácil quando houver domínio.
   Todo link interno precisa respeitar o `base`.

@@ -3,7 +3,7 @@
 Site da EngPalmas, empresa de obras civis e elétricas de Palmas (TO). Mostra a órgãos públicos e construtoras o que a
 empresa executa, onde tem obras e contratos e como falar com ela.
 
-Endereço: https://taw3s.github.io/ENG-PALMAS-SITE/
+Endereço: https://engpalmas-site-nine.vercel.app/
 
 ## Como preencher um dado
 
@@ -18,8 +18,8 @@ Não é preciso saber programar. Os dados ficam em arquivos de texto:
 2. Escreva depois dos dois-pontos, deixando um espaço. Exemplo: `area: 850 m²`
 3. Clique em **Commit changes**.
 
-Depois de 1 a 2 minutos o site se atualiza. Acompanhe na aba **Actions**: verde deu certo; vermelho deu erro, e o site
-antigo continua no ar.
+Depois de 1 a 2 minutos o site se atualiza. Acompanhe pelo símbolo ao lado da última alteração, na página do
+repositório: ✓ verde deu certo; ✗ vermelho deu erro, e o site antigo continua no ar.
 
 **Campo vazio não aparece no site.** Não escreva "em breve" nem "a definir": deixe em branco.
 Se o texto tiver dois-pontos ou `#`, coloque entre aspas: `descricao: "Etapa 1: cobertura"`.
@@ -71,12 +71,11 @@ npm run dev
 
 - `src/lib/publicacao.ts`: regra única que decide o que é publicado
 - `src/lib/mapa.ts`: gera o mapa em SVG no build, com a malha do IBGE ([geodata-br](https://github.com/tbrugz/geodata-br))
-- `astro.config.mjs`: endereço do site. Ao comprar o domínio, mude só as duas primeiras constantes
+- `astro.config.mjs`: endereço do site. Ao comprar o domínio, troque só a constante `SITE`
 - `src/dados/obras/exemplo-completo.yaml`: obra fictícia para testar o layout; nunca é publicada
 - [DESIGN.md](DESIGN.md): regras visuais · [docs/BRIEF.md](docs/BRIEF.md): objetivo · [docs/dados-oficiais.md](docs/dados-oficiais.md): fontes
 
-A publicação roda em `.github/workflows/deploy.yml` a cada mudança na `main`. Em **Settings → Pages → Source**, a opção
-precisa ser **GitHub Actions**.
+A Vercel publica a cada mudança na `main`, com as regras de `vercel.json`. Mudanças em outros branches geram só uma prévia.
 
 ## Autor
 

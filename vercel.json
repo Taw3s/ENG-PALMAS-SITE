@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "installCommand": "npm ci",
-  "buildCommand": "HOSPEDAGEM=vercel npm run build && HOSPEDAGEM=vercel npm run conferir",
+  "buildCommand": "npm run build && npm run conferir",
   "outputDirectory": "dist",
   "trailingSlash": true
 }
