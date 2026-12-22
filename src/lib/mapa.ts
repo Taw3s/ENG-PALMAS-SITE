@@ -5,7 +5,7 @@ import { geoIdentity, geoPath } from 'd3-geo';
 import { topology } from 'topojson-server';
 import { presimplify, simplify, quantile } from 'topojson-simplify';
 import { feature, merge, mesh } from 'topojson-client';
-import { curto, rotulo, type Obra } from './publicacao';
+import { type Obra } from './publicacao';
 
 export const ALTURA = 600;
 const bruto = JSON.parse(readFileSync('src/mapa/tocantins-ibge.json', 'utf8'));
@@ -36,29 +36,12 @@ export function municipio(nome: string) {
   return { d: traco(f)!, x: +x.toFixed(1), y: +y.toFixed(1) };
 }
 
-const partir = (t: string, n: number) => t.split(' ').reduce<string[]>((l, p) => {
-  const u = l[l.length - 1];
-  if (u !== undefined && (u + ' ' + p).length <= n) l[l.length - 1] = u + ' ' + p; else l.push(p);
-  return l;
-}, []);
-/** Quebra em linhas equilibradas: menor largura que mantém o mesmo número de linhas. */
-const quebrar = (t: string, max = 25) => {
-  const total = partir(t, max).length;
-  let n = max;
-  while (n > 12 && partir(t, n - 1).length === total) n--;
-  return partir(t, n);
-};
-
 /** Uma entrada por cidade, de norte a sul. */
 export function cidadesDoMapa(obras: Obra[]) {
   const por = new Map<string, Obra[]>();
   for (const o of obras) if (o.data.cidade) por.set(o.data.cidade, [...(por.get(o.data.cidade) ?? []), o]);
   return [...por].map(([cidade, lista]) => ({
     cidade, obras: lista, ...municipio(cidade),
-    linhas: lista.flatMap((o) => [
-      ...(curto(o.data) ? quebrar(curto(o.data)!).map((t) => ({ t, ano: false })) : []),
-      ...(rotulo(o.data) ? [{ t: rotulo(o.data)!, ano: true }] : []),
-    ]),
   })).sort((a, b) => a.y - b.y);
 }
 export type Cidade = ReturnType<typeof cidadesDoMapa>[number];
@@ -66,11 +49,11 @@ export type Cidade = ReturnType<typeof cidadesDoMapa>[number];
 /** Distribui os rótulos nas duas margens sem sobreposição, seja qual for a quantidade de obras. */
 export function posicionar(cidades: Cidade[], sede?: string) {
   const itens = cidades.map((c) => ({ ...c, sede: false }));
-  if (sede && !itens.some((i) => i.cidade === sede)) itens.push({ cidade: sede, obras: [], linhas: [], ...municipio(sede), sede: true });
+  if (sede && !itens.some((i) => i.cidade === sede)) itens.push({ cidade: sede, obras: [], ...municipio(sede), sede: true });
   const corte = LARGURA * 0.512, topoMin = 40, fim = ALTURA + 40;
   return (['e', 'd'] as const).flatMap((lado) => {
     const g = itens.filter((i) => (i.x < corte ? 'e' : 'd') === lado)
-      .map((i) => ({ ...i, lado, alt: 44 + i.linhas.length * 16, ordem: i.y + (lado === 'e' ? 0.2 : -0.2) * i.x, ry: 0 }))
+      .map((i) => ({ ...i, lado, alt: 52, ordem: i.y + (lado === 'e' ? 0.2 : -0.2) * i.x, ry: 0 }))
       .sort((a, b) => a.ordem - b.ordem);
     let y = topoMin;
     for (const i of g) { i.ry = Math.max(y, i.y + 12); y = i.ry + i.alt; }

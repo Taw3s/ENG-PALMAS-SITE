@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Desenho from '../components/Desenho.astro';
 import Foto from '../components/Foto.astro';
+import Panorama from '../components/Panorama.astro';
 import Mapa from '../components/Mapa.astro';
 import { cidadesDoMapa } from '../lib/mapa';
 import { fotosDe } from '../lib/fotos';
@@ -10,41 +11,56 @@ const e = await obterEmpresa();
 const obras = await obterObras();
 const cidades = cidadesDoMapa(obras);
 const destaques = obras.filter((o) => o.data.destaque && temPagina(o)).sort((a, b) => a.data.destaque! - b.data.destaque!).slice(0, 3);
-const extenso = ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'][cidades.length] ?? cidades.length;
 const servicos = e.servicos.map((s) => ({ ...s, cidades: [...new Set(cidades.filter((c) => c.obras.some((o) => o.data.servicos.includes(s.id))).map((c) => c.cidade))] }));
+const comCidade = servicos.filter((s) => s.cidades.length > 0), semCidade = servicos.filter((s) => s.cidades.length === 0);
+const noPortal = obras.filter((o) => !o.data.exemplo && o.data.contrato && o.data.fonte?.startsWith('https://pncp.gov.br/')).length;
+const dadosEmpresa = [
+  ['Razão social', e.razao_social], ['CNPJ', e.cnpj], ['Situação', e.situacao_cadastral], ['Fundação', e.fundacao], ['CREA', e.crea],
+  ['Responsável técnico', [e.responsavel_tecnico, e.responsavel_titulo, e.responsavel_crea && `CREA ${e.responsavel_crea}`].filter(Boolean).join(', ')],
+  ['Sede', e.cidade && `Própria, em ${e.cidade}/${e.uf}`],
+].filter(([, v]) => v);
 const capa = obras.flatMap((o) => (o.data.exemplo ? [] : fotosDe(o.id).slice(0, 1).map((f) => ({ ...f, o }))))[0];
 ---
-<Base inicio titulo="EngPalmas | Obras civis e elétricas no Tocantins" descricao="Reforma, ampliação, iluminação pública e subestações abrigadas de 34,5 kV para o poder público no Tocantins. Empresa de Palmas, fundada em 2020.">
-  <div class="planta-baixa">
-    <div class="tela">
-      <section class="abre">
-        <h1>Obras civis e elétricas para o poder público no Tocantins.</h1>
-        <p class="sub">Reforma, ampliação, iluminação pública e subestações abrigadas de 34,5&nbsp;kV. Empresa de Palmas, fundada em 2020, com sede própria.</p>
-        <div class="acoes">
-          {e.whatsapp && <a class="botao" href={linkZap(e.whatsapp)}>Falar no WhatsApp</a>}
-          {e.telefone && <a class="tel" href={linkTel(e.telefone)}>{e.telefone}</a>}
-        </div>
-      </section>
-      <div class="sala">{capa ? <Foto img={capa.img} alt={capa.legenda ?? capa.o.data.nome} sizes="(min-width:1100px) 50vw, 100vw" principal /> : <Desenho />}</div>
+<Base inicio titulo="EngPalmas | Obras civis e elétricas no Tocantins" descricao="Reforma, ampliação e iluminação pública para o poder público no Tocantins. Empresa de Palmas, fundada em 2020.">
+  <section class="abre">
+    <h1>Obras civis e elétricas para o poder público no Tocantins.</h1>
+    <div>
+      <p class="sub">Reforma, ampliação e iluminação pública. Empresa de Palmas, fundada em 2020, com sede própria.</p>
+      <div class="acoes">
+        {e.whatsapp && <a class="botao" href={linkZap(e.whatsapp)}>Falar no WhatsApp</a>}
+        {e.telefone && <a class="tel" href={linkTel(e.telefone)}>{e.telefone}</a>}
+      </div>
     </div>
-    <section class="obras" aria-labelledby="t-obras">
-      <div class="loc"><div class="fixo"><h2 id="t-obras">Obras e contratos em {extenso} cidades</h2><Mapa cidades={cidades} sede={e.cidade!} /></div></div>
-      <ol class="passos">
-        {cidades.map((c, i) => (
-          <li data-cidade={c.cidade}><span class="num" aria-hidden="true">{i + 1}</span><div>
-            <h3>{c.cidade}</h3>
-            {c.obras.map((o) => (
-              <div class="item">
-                {curto(o.data) && (temPagina(o) ? <a href={url(`/obras/${o.id}/`)}>{curto(o.data)}</a> : <p>{curto(o.data)}</p>)}
-                {o.data.contratante && <p>{o.data.contratante}</p>}
-                {rotulo(o.data) && <p class="ano">{rotulo(o.data)}</p>}
-              </div>
-            ))}
-          </div></li>
-        ))}
-      </ol>
-    </section>
-  </div>
+  </section>
+  <div class="cena">{capa ? <Foto img={capa.img} alt={capa.legenda ?? capa.o.data.nome} sizes="100vw" principal /> : <Panorama />}</div>
+  <ul class="fatos">
+    {noPortal > 0 && <li><b>{noPortal}</b> {noPortal === 1 ? 'contrato' : 'contratos'} no Portal Nacional de Contratações Públicas</li>}
+    <li><b>{cidades.length}</b> cidades com obra ou contrato</li>
+    {e.fundacao && <li><b>{e.fundacao.slice(-4)}</b> ano de fundação, em Palmas</li>}
+  </ul>
+
+  <section class="onde-faz" id="servicos" aria-labelledby="t-serv">
+    <div class="lado">
+      <h2 id="t-serv">O que fazemos e onde</h2>
+      <div class="filtros" role="group" aria-label="Mostrar cidades por serviço" hidden>
+        <button type="button" data-servico="" aria-pressed="true">Todas <span>{cidades.length}</span></button>
+        {comCidade.map((s) => <button type="button" data-servico={s.id} aria-pressed="false">{s.nome} <span>{s.cidades.length}</span></button>)}
+      </div>
+      <p class="oculto" role="status" id="aviso-filtro"></p>
+    </div>
+    <div class="quadro-mapa"><Mapa cidades={cidades} sede={e.cidade!} /></div>
+    <ol class="cidades">
+      {cidades.map((c, i) => (
+        <li data-cidade={c.cidade} data-servicos={[...new Set(c.obras.flatMap((o) => o.data.servicos))].join(' ')}>
+          <span class="num" aria-hidden="true">{i + 1}</span><h3>{c.cidade}</h3>
+          <div>{c.obras.map((o) => (
+            <p>{curto(o.data) && (temPagina(o) ? <a href={url(`/obras/${o.id}/`)}>{curto(o.data)}</a> : curto(o.data))} {rotulo(o.data) && <span class="ano">{rotulo(o.data)}</span>}</p>
+          ))}</div>
+        </li>
+      ))}
+    </ol>
+    {semCidade.length > 0 && <div class="tambem"><h3>Também fazemos</h3><ul>{semCidade.map((s) => <li>{s.nome}</li>)}</ul></div>}
+  </section>
 
   {destaques.length > 0 && (
     <section class="destaques" aria-labelledby="t-dest">
@@ -68,9 +84,12 @@ const capa = obras.flatMap((o) => (o.data.exemplo ? [] : fotosDe(o.id).slice(0, 
     </section>
   )}
 
-  <section class="servicos" id="servicos" aria-labelledby="t-serv">
-    <h2 id="t-serv">Serviços</h2>
-    <ul>{servicos.map((s) => <li><h3>{s.nome}</h3>{s.cidades.length > 0 && <p>{s.cidades.join(', ')}</p>}</li>)}</ul>
+  <section class="empresa" id="empresa" aria-labelledby="t-emp">
+    <div>
+      <h2 id="t-emp">A empresa</h2>
+      <dl class="ficha">{dadosEmpresa.map(([t, v]) => <div><dt>{t}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    {e.atividades.length > 0 && <div><h2>Atividades registradas no CNPJ</h2><ul class="escopo">{e.atividades.map((a) => <li>{a}</li>)}</ul></div>}
   </section>
 
   <section class="contato" id="contato" aria-labelledby="t-cont">
@@ -87,26 +106,21 @@ const capa = obras.flatMap((o) => (o.data.exemplo ? [] : fotosDe(o.id).slice(0, 
 </Base>
 
 <script>
-  // O mapa acende cada cidade conforme a rolagem. Sem JavaScript ou com movimento reduzido, fica completo.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const passos = document.querySelectorAll<HTMLElement>('.passos li');
-    const fixo = document.querySelector('.fixo')!;
-    const pequeno = matchMedia('(max-width: 1099px)');
-    const acesas = new Set<string>();
-    const pintar = () => {
-      const ativa = [...passos].filter((p) => acesas.has(p.dataset.cidade!)).pop()?.dataset.cidade;
-      fixo.classList.toggle('rolando', (acesas.size > 0 || pequeno.matches) && acesas.size < passos.length);
-      fixo.querySelectorAll<HTMLElement>('[data-cidade]').forEach((el) => {
-        el.classList.toggle('acesa', acesas.has(el.dataset.cidade!));
-        el.classList.toggle('ativa', el.dataset.cidade === ativa && acesas.size < passos.length);
-      });
-    };
-    const ver = new IntersectionObserver((es) => {
-      for (const x of es) acesas[x.isIntersecting ? 'add' : 'delete']((x.target as HTMLElement).dataset.cidade!);
-      pintar();
-    }, { rootMargin: '100000px 0px -34% 0px' });
-    passos.forEach((p) => ver.observe(p));
-    pequeno.addEventListener('change', pintar);
-    pintar();
-  }
+  // Escolher um serviço acende no mapa só as cidades dele. Sem JavaScript, mapa e lista ficam completos.
+  const secao = document.querySelector<HTMLElement>('.onde-faz')!;
+  const filtros = secao.querySelector<HTMLElement>('.filtros')!;
+  const aviso = secao.querySelector<HTMLElement>('#aviso-filtro')!;
+  const linhas = [...secao.querySelectorAll<HTMLElement>('.cidades li')];
+  filtros.hidden = false;
+  filtros.addEventListener('click', (ev) => {
+    const botao = (ev.target as HTMLElement).closest('button');
+    if (!botao) return;
+    const id = botao.dataset.servico!;
+    filtros.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+    const acesas = new Set(linhas.filter((l) => !id || l.dataset.servicos!.split(' ').includes(id)).map((l) => l.dataset.cidade!));
+    linhas.forEach((l) => (l.hidden = !acesas.has(l.dataset.cidade!)));
+    secao.classList.toggle('filtrando', Boolean(id));
+    secao.querySelectorAll<SVGElement>('.mapa [data-cidade]').forEach((el) => el.classList.toggle('acesa', acesas.has(el.dataset.cidade!)));
+    aviso.textContent = `${acesas.size} cidades: ${[...acesas].join(', ')}`;
+  });
 </script>

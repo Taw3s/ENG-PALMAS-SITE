@@ -31,7 +31,13 @@ Uma família: **Saira** variável, hospedada no próprio site.
 - Linha fina: 1 px. Separa itens do mesmo assunto
 - Recuo interno: 32 px no computador, 18 px no celular
 - Sem sombra, sem canto arredondado, sem cartão solto. Salas de tamanhos diferentes, não grade de cartões iguais
-- O carimbo fecha toda página. Na inicial, em computador, fica preso no rodapé da tela
+- O carimbo fecha toda página. Não fica preso na tela
+
+## Página inicial
+
+Um assunto por faixa: abertura, desenho ou foto larga, números, o que fazemos e onde (mapa), obras em destaque,
+a empresa e contato. No mapa entra só o nome da cidade; obra e contrato ficam na lista ao lado.
+Cada número da faixa é contado a partir dos dados, nunca digitado.
 
 ## Desenhos
 
@@ -40,10 +46,10 @@ Foto real da obra substitui o desenho automaticamente. Imagem de IA nunca repres
 
 ## Movimento
 
-Um momento só: na página inicial, o mapa fica fixo e acende cada cidade conforme a lista rola.
+Um momento só: na página inicial, escolher um serviço acende no mapa as cidades dele.
 - Na abertura, no computador, as linhas de chamada se desenham uma vez (0,7 s)
 - Curva `cubic-bezier(.23, 1, .32, 1)`
-- Com movimento reduzido ou sem JavaScript, o mapa aparece completo
+- Sem JavaScript, os botões somem e mapa e lista aparecem completos
 - Nada mais se move, além de estados de botão e link
 
 ## Texto

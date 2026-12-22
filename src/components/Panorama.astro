@@ -1,0 +1,26 @@
+---
+// Elevação genérica para a abertura: praça, escola, prédio público e rede de iluminação. Não representa obra real.
+// Sai de cena quando houver foto de uma obra publicada.
+const postes = [400, 1000];
+const arvores = [[150, 44], [235, 34], [310, 40]];
+---
+<div class="desenho">
+  <svg viewBox="0 0 1600 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="eixo" d="M470 60V330M930 60V330M1070 40V330M1470 40V330" />
+    {postes.map((x) => <><path class="med" d={`M${x} 288V62Q${x + 2} 46 ${x + 36} 50`} /><path class="cheio" d={`M${x + 32} 45h32l5 10h-37z`} /><path class="fino" d={`M${x - 12} 78h24`} /></>)}
+    <path class="fino" d="M-20 84Q200 128 400 78Q700 140 1000 78Q1300 134 1620 74" />
+    {arvores.map(([x, r]) => <><circle class="fino" cx={x} cy={228 - r} r={r} /><path class="med" d={`M${x} 288V${228 - r}`} /></>)}
+    <path class="med" d="M185 288v-20h60v20M178 268h74" />
+    <path class="par" d="M470 288V150H930V288M452 146H948" />
+    <path class="fino" d="M452 134L700 104L948 134" />
+    {[492, 562, 632, 772, 842].map((x) => <path class="fino" d={`M${x} 182h52v52h-52zM${x + 26} 182v52M${x} 208h52`} />)}
+    <path class="med" d="M706 288V186h46V288M729 186V288" />
+    <path class="par" d="M1070 288V120H1470V288M1052 116H1488" />
+    <path class="med" d="M1160 288V160M1220 288V160M1320 288V160M1380 288V160M1150 160H1390M1252 288V196h36V288" />
+    <path class="fino" d="M1090 160h46v36h-46zM1090 220h46v36h-46zM1404 160h46v36h-46zM1404 220h46v36h-46zM1150 142H1390" />
+    <path class="cheio" d="M462 138h16v16h-16zM922 138h16v16h-16zM1062 108h16v16h-16zM1462 108h16v16h-16z" />
+    <path class="par" d="M-10 292H1610" />
+    <path class="fino" d="M470 316H930M464 322l12 -12M924 322l12 -12M1070 316H1470M1064 322l12 -12M1464 322l12 -12" />
+  </svg>
+  <small>Desenho ilustrativo</small>
+</div>

@@ -21,7 +21,6 @@ const lista = cidades.map((c) => c.cidade).join(', ');
         {r.sede ? <rect x={px - 4} y={py - 4} width="8" height="8" /> : <circle cx={px} cy={py} r="3.5" />}
         <text x={tx} y={r.ry} text-anchor={r.lado === 'e' ? 'start' : 'end'}>
           <tspan class="cid">{r.sede ? `${r.cidade} (sede)` : r.cidade}</tspan>
-          {r.linhas.map((l, k) => <tspan class:list={[l.ano ? 'ano' : 'obra']} x={tx} y={r.ry + 25 + k * 16}>{l.t}</tspan>)}
         </text>
       </g>
     );
