@@ -4,7 +4,7 @@ nome: "Construção da Praça de Campo Alegre"
 nome_curto: "Praça de Campo Alegre"   # usado no mapa e nas listas
 cidade: "Paranã"
 local: "Distrito de Campo Alegre"
-categoria: "urbanizacao"   # judiciario, educacao, iluminacao ou urbanizacao
+categoria: "urbanizacao"   # judiciario, educacao, iluminacao, saude ou urbanizacao
 servicos: [obras-civis]
 
 # confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.

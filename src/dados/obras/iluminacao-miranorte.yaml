@@ -4,7 +4,7 @@ nome: "Iluminação pública em Miranorte"
 nome_curto: "Iluminação pública"   # usado no mapa e nas listas
 cidade: "Miranorte"
 local:
-categoria: "iluminacao"   # judiciario, educacao, iluminacao ou urbanizacao
+categoria: "iluminacao"   # judiciario, educacao, iluminacao, saude ou urbanizacao
 servicos: [iluminacao]
 
 # confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.

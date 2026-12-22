@@ -29,6 +29,7 @@ publicar_valores: false
 servicos:
   - { id: obras-civis, nome: Obras civis }
   - { id: eletrica, nome: Instalações elétricas }
+  - { id: media-tensao, nome: "Redes de média tensão até 34,5 kV" }
   - { id: subestacoes, nome: "Subestações abrigadas de 34,5 kV" }
   - { id: iluminacao, nome: Iluminação pública }
   - { id: projeto, nome: Projeto e execução integrados }

@@ -7,8 +7,10 @@ const obras = await obterObras();
 const cidades = cidadesDoMapa(obras);
 const servicos = e.servicos.map((s) => ({ ...s, cidades: [...new Set(cidades.filter((c) => c.obras.some((o) => o.data.servicos.includes(s.id))).map((c) => c.cidade))] }));
 const comCidade = servicos.filter((s) => s.cidades.length > 0), semCidade = servicos.filter((s) => s.cidades.length === 0);
+const particulares = obras.filter((o) => o.data.cliente === 'particular' && !o.data.exemplo);
 ---
-<section class="onde-faz" id="servicos" aria-labelledby="t-onde">
+{/* Acima de 12 cidades os nomes se atropelam no mapa grande: ele passa a usar números, como no celular. */}
+<section class:list={["onde-faz", { numerado: cidades.length > 12 }]} id="servicos" aria-labelledby="t-onde">
   <div class="lado">
     <h2 id="t-onde">O que fazemos e onde</h2>
     <div class="filtros" role="group" aria-label="Mostrar cidades por serviço" hidden>
@@ -17,7 +19,7 @@ const comCidade = servicos.filter((s) => s.cidades.length > 0), semCidade = serv
     </div>
     <p class="oculto" role="status" id="aviso-filtro"></p>
   </div>
-  <div class="quadro-mapa"><Mapa cidades={cidades} sede={e.cidade!} /></div>
+  <div class="quadro-mapa"><Mapa cidades={cidades} sede={e.cidade!} /><p class="legenda">Em branco, {e.cidade}, sede da empresa.</p></div>
   <ol class="cidades">
     {cidades.map((c, i) => (
       <li data-cidade={c.cidade} data-servicos={[...new Set(c.obras.flatMap((o) => o.data.servicos))].join(' ')}>
@@ -25,4 +27,5 @@ const comCidade = servicos.filter((s) => s.cidades.length > 0), semCidade = serv
     ))}
   </ol>
   {semCidade.length > 0 && <div class="tambem"><h3>Também fazemos</h3><ul>{semCidade.map((s) => <li>{s.nome}</li>)}</ul></div>}
+  {particulares.length > 0 && <div class="tambem"><h3>Para cliente particular</h3><ul>{particulares.map((o) => <li>{o.data.nome}</li>)}</ul></div>}
 </section>

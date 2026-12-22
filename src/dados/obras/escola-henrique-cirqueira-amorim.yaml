@@ -4,7 +4,7 @@ nome: "Reforma e ampliação da Escola Estadual Henrique Cirqueira Amorim"
 nome_curto:   # usado no mapa e nas listas
 cidade: "Araguaína"
 local: "Avenida Tocantins, 410, Setor Barros"
-categoria: "educacao"   # judiciario, educacao, iluminacao ou urbanizacao
+categoria: "educacao"   # judiciario, educacao, iluminacao, saude ou urbanizacao
 servicos: [obras-civis, eletrica]
 
 # confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.

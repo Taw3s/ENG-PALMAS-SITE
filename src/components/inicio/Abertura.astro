@@ -7,7 +7,11 @@ import { cidadesDoMapa } from '../../lib/mapa';
 import { curto, linkTel, linkZap, obterEmpresa, obterObras, rotulo, temPagina, url } from '../../lib/publicacao';
 const e = await obterEmpresa();
 const obras = await obterObras();
-const cidades = cidadesDoMapa(obras).map((c) => ({ ...c, categoria: c.obras.map((o) => o.data.desenho ?? o.data.categoria).find(Boolean) }));
+// Na rua cabem 8 postes: primeiro as cidades com página de obra, depois as que têm prédio, depois as demais.
+const todas = cidadesDoMapa(obras).map((c) => ({ ...c, categoria: c.obras.map((o) => o.data.desenho ?? o.data.categoria).find(Boolean) }));
+const peso = (c: (typeof todas)[number]) => (c.obras.some(temPagina) ? 2 : c.categoria && c.categoria !== 'iluminacao' ? 1 : 0);
+const naRua = new Set([...todas].sort((a, b) => peso(b) - peso(a)).slice(0, 8));
+const cidades = todas.filter((c) => naRua.has(c));
 const capa = obras.flatMap((o) => (o.data.exemplo ? [] : fotosDe(o.id).slice(0, 1).map((f) => ({ ...f, o }))))[0];
 const passo = 1344 / cidades.length;
 const xs = cidades.map((_, i) => Math.round(52 + i * passo));
@@ -16,7 +20,7 @@ const fio = (y: number, dx: number) => [52 - passo, ...xs, 52 + 1344 + passo].ma
 ---
 <section class="noite">
   <div class="abre-c">
-    <h1>Obras civis e elétricas para o poder público no Tocantins.</h1>
+    <h1>Obras civis e elétricas para os setores público e privado no Tocantins.</h1>
     <div>{capa && <div class="foto-capa"><Foto img={capa.img} alt={capa.legenda ?? capa.o.data.nome} sizes="(min-width:1100px) 34vw, 100vw" principal /></div>}
     <p class="sub">Reforma, ampliação e iluminação pública. Empresa de Palmas, fundada em 2020, com sede própria.</p>
     <div class="acoes">
@@ -31,5 +35,5 @@ const fio = (y: number, dx: number) => [52 - passo, ...xs, 52 + 1344 + passo].ma
     <path class="chao" d="M0 372H1440V460H0Z" />
   </svg>
   <ol class="postes" style={`--n:${cidades.length}`}>{cidades.map((c, i) => <li style={`--i:${i}`}>{c.categoria && c.categoria !== 'iluminacao' && <svg class="mini" viewBox="-4 -96 126 98" aria-hidden="true"><Predio categoria={c.categoria} /></svg>}<h2>{c.cidade}</h2>{c.obras.map((o) => <p>{curto(o.data) && (temPagina(o) ? <a href={url(`/obras/${o.id}/`)}>{curto(o.data)}</a> : curto(o.data))}{rotulo(o.data) && <span class="ano">{rotulo(o.data)}</span>}</p>)}</li>)}</ol>
-  <small class="nota">Desenho ilustrativo</small>
+  <div class="nota">{todas.length > cidades.length && <a href="#servicos">Ver as {todas.length} cidades no mapa</a>}<small>Desenho ilustrativo</small></div>
 </section>

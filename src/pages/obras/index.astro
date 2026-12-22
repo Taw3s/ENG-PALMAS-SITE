@@ -7,8 +7,15 @@ import { fotosDe } from '../../lib/fotos';
 import { curto, obterObras, rotulo, temPagina, url } from '../../lib/publicacao';
 const obras = await obterObras();
 const com = obras.filter(temPagina), sem = obras.filter((o) => !temPagina(o));
+// Obras sem página, agrupadas por tipo: "Iluminação pública: Combinado, Miranorte…"
+const porTipo = new Map<string, string[]>();
+for (const { data: d } of sem) {
+  const tipo = (d.cidade && curto(d)) || d.nome, onde = d.cidade ?? (d.cliente === 'particular' ? 'Cliente particular' : undefined);
+  porTipo.set(tipo, [...(porTipo.get(tipo) ?? []), ...(onde ? [onde] : [])]);
+}
+const grupos = [...porTipo].map(([t, c]) => [t, c.sort((a, b) => a.localeCompare(b, 'pt-BR'))] as const);
 ---
-<Base titulo="Obras e contratos | EngPalmas" descricao="Obras e contratos públicos da EngPalmas no Tocantins: fóruns, escolas, praça e iluminação pública.">
+<Base titulo="Obras e contratos | EngPalmas" descricao="Obras e contratos da EngPalmas no Tocantins: fóruns, escolas, unidades de saúde, praça e iluminação pública.">
   <section class="topo"><h1>Obras e contratos</h1></section>
   <ul class="fila">
     {com.map((o) => {
@@ -24,6 +31,6 @@ const com = obras.filter(temPagina), sem = obras.filter((o) => !temPagina(o));
       );
     })}
   </ul>
-  {sem.length > 0 && <section class="outras"><h2>Outras obras</h2><ul>{sem.map((o) => <li><b>{o.data.cidade ?? o.data.nome}</b>{o.data.cidade && curto(o.data) && <span>{curto(o.data)}</span>}</li>)}</ul></section>}
+  {sem.length > 0 && <section class="outras"><h2>Outras obras</h2><ul>{grupos.map(([tipo, cidades]) => <li><b>{tipo}</b><span>{cidades.join(', ')}</span></li>)}</ul></section>}
   <Falar />
 </Base>

@@ -53,6 +53,9 @@ divergência com o site antigo, vale o contrato.**
 | Praça de Campo Alegre | Paranã | Urbanização | Contrato de 2026; não estava no site antigo |
 | Iluminação da ciclovia da Av. Pará | Guaraí | Iluminação pública | Imprensa; confirmar antes de publicar |
 | Iluminação pública | Miranorte, Monte do Carmo, Nova Rosalândia | Iluminação pública | Só o site antigo |
+| Iluminação pública | Pugmil, Ponte Alta do Bom Jesus, Maurilândia do Tocantins, Combinado, Porto Alegre do Tocantins, Novo Alegre | Iluminação pública | Informado pela empresa em 22/12/2026, sem contrato ou data |
+| Construção de UBS | Lagoa da Confusão, Aurora do Tocantins, Ponte Alta do Bom Jesus | Saúde | Informado pela empresa em 22/12/2026, sem contrato ou data |
+| Reforma do auditório do Colégio Adventista | A informar | Educação, cliente particular | Informado pela empresa em 22/12/2026 |
 | Obra em Ananás (tipo a identificar) | Ananás | Desconhecida | Só o site antigo |
 
 **Cuidados**

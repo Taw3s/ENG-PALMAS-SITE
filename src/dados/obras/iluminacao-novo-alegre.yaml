@@ -1,0 +1,33 @@
+# Iluminação pública em Novo Alegre
+# Só o nome é obrigatório. Campo vazio não aparece no site publicado.
+nome: "Iluminação pública em Novo Alegre"
+nome_curto: "Iluminação pública"   # usado no mapa e nas listas
+cidade: "Novo Alegre"
+local:
+categoria: "iluminacao"   # judiciario, educacao, iluminacao, saude ou urbanizacao
+servicos: [iluminacao]
+
+# confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
+confirmada: true
+# escopo_confirmado: há contrato ou documento para o que está em "escopo". Com true, a obra ganha página.
+escopo_confirmado: false
+# destaque: posição na página inicial (1, 2 ou 3). Vazio, não aparece lá.
+destaque:
+
+situacao:   # "em andamento" ou "concluída". Só com confirmação da empresa
+contratante:
+contrato:
+processo:
+modalidade:
+assinatura:
+# A vigência só aparece no site depois que a situação for preenchida.
+vigencia:
+valor:   # só aparece com publicar_valores: true em empresa.yaml
+area:
+inicio:
+conclusao:
+
+descricao:
+escopo:
+
+fonte:

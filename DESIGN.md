@@ -1,7 +1,7 @@
 # Direção visual: noturna
 
 Escolhida pelo dono em 22/12/2026, depois de ver as versões completas A (prancha), B (editorial) e C (noturna).
-A cena é uma rua à noite: um poste aceso por cidade, de norte a sul. Cada poste ilumina o tipo de obra contratada ali
+A cena é uma rua à noite: até 8 postes acesos, um por cidade, de norte a sul (o mapa mostra todas). Cada poste ilumina o tipo de obra contratada ali
 (escola, fórum, praça). Isso é obrigatório: sem os prédios, o site parece o de uma firma só de iluminação.
 Os valores vivem em `src/styles/global.css`.
 

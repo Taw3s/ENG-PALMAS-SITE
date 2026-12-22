@@ -4,7 +4,7 @@ nome: "Reforma do Centro de Ensino Médio Félix Camoa"
 nome_curto: "Reforma do CEM Félix Camoa"   # usado no mapa e nas listas
 cidade: "Porto Nacional"
 local: "Av. Tocantins, Bairro Vila Nova"
-categoria: "educacao"   # judiciario, educacao, iluminacao ou urbanizacao
+categoria: "educacao"   # judiciario, educacao, iluminacao, saude ou urbanizacao
 desenho: guarita   # troca o desenho da categoria; o contrato não prevê salas de aula
 servicos: [obras-civis, eletrica]
 

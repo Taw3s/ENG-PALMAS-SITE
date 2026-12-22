@@ -4,7 +4,7 @@ nome: "Obra em Ananás"
 nome_curto:   # usado no mapa e nas listas
 cidade: "Ananás"
 local:
-categoria:   # judiciario, educacao, iluminacao ou urbanizacao
+categoria:   # judiciario, educacao, iluminacao, saude ou urbanizacao
 servicos: []
 
 # confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.

@@ -53,7 +53,7 @@ export function posicionar(cidades: Cidade[], sede?: string) {
   const corte = LARGURA * 0.512, topoMin = 40, fim = ALTURA + 40;
   return (['e', 'd'] as const).flatMap((lado) => {
     const g = itens.filter((i) => (i.x < corte ? 'e' : 'd') === lado)
-      .map((i) => ({ ...i, lado, alt: 52, ordem: i.y + (lado === 'e' ? 0.2 : -0.2) * i.x, ry: 0 }))
+      .map((i) => ({ ...i, lado, alt: 38, ordem: i.y + (lado === 'e' ? 0.2 : -0.2) * i.x, ry: 0 }))
       .sort((a, b) => a.ordem - b.ordem);
     let y = topoMin;
     for (const i of g) { i.ry = Math.max(y, i.y + 12); y = i.ry + i.alt; }

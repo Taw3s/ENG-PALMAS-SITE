@@ -4,7 +4,7 @@ nome: "Reforma e ampliação do Fórum da Comarca de Natividade"
 nome_curto: "Reforma e ampliação do Fórum"   # usado no mapa e nas listas
 cidade: "Natividade"
 local:
-categoria: "judiciario"   # judiciario, educacao, iluminacao ou urbanizacao
+categoria: "judiciario"   # judiciario, educacao, iluminacao, saude ou urbanizacao
 servicos: [obras-civis]
 
 # confirmada: a empresa confirma que a obra ou o contrato existe. Com false, não aparece no site.
