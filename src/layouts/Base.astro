@@ -3,8 +3,8 @@ import '../styles/global.css';
 import saira from '@fontsource-variable/saira/files/saira-latin-standard-normal.woff2?url';
 import Logo from '../components/Logo.astro';
 import { PREVIA, linkTel, obterEmpresa, temHabilitacao, url } from '../lib/publicacao';
-interface Props { titulo: string; descricao: string; inicio?: boolean; indexar?: boolean }
-const { titulo, descricao, inicio = false, indexar = true } = Astro.props;
+interface Props { titulo: string; descricao: string; inicio?: boolean; indexar?: boolean; tema?: string }
+const { titulo, descricao, inicio = false, indexar = true, tema } = Astro.props;
 const e = await obterEmpresa();
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (c: string) => new URL(url(c), Astro.site).href;
@@ -38,7 +38,7 @@ const aqui = Astro.url.pathname;
     {inicio && <script is:inline type="application/ld+json" set:html={JSON.stringify(dados)} />}
     <style is:inline set:html={`@font-face{font-family:Saira;src:url(${saira}) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}`}></style>
   </head>
-  <body class:list={{ inicio }}>
+  <body class:list={[{ inicio }, tema]}>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     {PREVIA && <p class="aviso">Prévia: mostra campos vazios e obras não confirmadas. Não publicar.</p>}
     <div class="folha" id="topo">

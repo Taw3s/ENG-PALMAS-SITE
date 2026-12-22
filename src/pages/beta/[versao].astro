@@ -1,7 +1,26 @@
 ---
-// Versões 1 e 3 da página inicial, para comparação. Só existem na prévia da Vercel ou com BETA=1.
-import Inicio from '../../components/inicio/Inicio.astro';
+// Versões B (Editorial) e C (Noturna), para comparação. Só existem na prévia da Vercel ou com BETA=1.
+import Base from '../../layouts/Base.astro';
+import AberturaB from '../../beta/AberturaB.astro';
+import AberturaC from '../../beta/AberturaC.astro';
+import Comportamento from '../../components/inicio/Comportamento.astro';
+import Contato from '../../components/inicio/Contato.astro';
+import Destaques from '../../components/inicio/Destaques.astro';
+import Empresa from '../../components/inicio/Empresa.astro';
+import Fatos from '../../components/inicio/Fatos.astro';
+import OndeFaz from '../../components/inicio/OndeFaz.astro';
+import Versoes from '../../components/inicio/Versoes.astro';
 import { BETA } from '../../lib/publicacao';
-export const getStaticPaths = () => (BETA ? [{ params: { versao: '1' }, props: { versao: 1 as const } }, { params: { versao: '3' }, props: { versao: 3 as const } }] : []);
+export const getStaticPaths = () => (BETA ? ['b', 'c'] : []).map((versao) => ({ params: { versao } }));
+const b = Astro.params.versao === 'b';
 ---
-<Inicio versao={Astro.props.versao} />
+<Base inicio indexar={false} tema={b ? 'tema-b' : 'tema-c'} titulo="EngPalmas | Obras civis e elétricas no Tocantins" descricao="Reforma, ampliação e iluminação pública para o poder público no Tocantins. Empresa de Palmas, fundada em 2020.">
+  <Versoes atual={b ? 'B' : 'C'} />
+  {b ? <AberturaB /> : <AberturaC />}
+  <Fatos />
+  <OndeFaz filtros compacta />
+  <Destaques />
+  <Empresa />
+  <Contato />
+</Base>
+<Comportamento />

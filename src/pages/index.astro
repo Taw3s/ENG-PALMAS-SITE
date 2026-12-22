@@ -1,4 +1,21 @@
 ---
-import Inicio from '../components/inicio/Inicio.astro';
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/inicio/Abertura.astro';
+import Comportamento from '../components/inicio/Comportamento.astro';
+import Contato from '../components/inicio/Contato.astro';
+import Destaques from '../components/inicio/Destaques.astro';
+import Empresa from '../components/inicio/Empresa.astro';
+import Fatos from '../components/inicio/Fatos.astro';
+import OndeFaz from '../components/inicio/OndeFaz.astro';
+import Versoes from '../components/inicio/Versoes.astro';
 ---
-<Inicio />
+<Base inicio titulo="EngPalmas | Obras civis e elétricas no Tocantins" descricao="Reforma, ampliação e iluminação pública para o poder público no Tocantins. Empresa de Palmas, fundada em 2020.">
+  <Versoes atual="A" />
+  <Abertura />
+  <Fatos />
+  <OndeFaz filtros />
+  <Destaques />
+  <Empresa />
+  <Contato />
+</Base>
+<Comportamento />

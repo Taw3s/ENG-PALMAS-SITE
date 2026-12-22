@@ -1,13 +1,11 @@
 ---
 // Elevação genérica para a abertura: praça, escola, prédio público e rede de iluminação. Não representa obra real.
 // Sai de cena quando houver foto de uma obra publicada.
-interface Props { foco?: boolean }
-const { foco = false } = Astro.props; // foco: enquadra só a escola, para espaços mais altos que largos
 const postes = [400, 1000];
 const arvores = [[150, 44], [235, 34], [310, 40]];
 ---
 <div class="desenho">
-  <svg viewBox={foco ? '385 0 600 330' : '0 0 1600 330'} preserveAspectRatio={foco ? 'xMidYMax meet' : 'xMidYMax slice'} aria-hidden="true">
+  <svg viewBox="0 0 1600 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path class="eixo" d="M470 60V330M930 60V330M1070 40V330M1470 40V330" />
     {postes.map((x) => <><path pathLength="1" class="med" d={`M${x} 288V62Q${x + 2} 46 ${x + 36} 50`} /><path class="cheio" d={`M${x + 32} 45h32l5 10h-37z`} /><path pathLength="1" class="fino" d={`M${x - 12} 78h24`} /></>)}
     <path pathLength="1" class="fino" d="M-20 84Q200 128 400 78Q700 140 1000 78Q1300 134 1620 74" />
