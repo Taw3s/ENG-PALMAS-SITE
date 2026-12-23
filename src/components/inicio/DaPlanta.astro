@@ -1,0 +1,185 @@
+---
+// Da planta à obra: a rolagem controla uma cena 3D feita em 3d/obra.py. Prédio genérico, não representa obra real.
+// O texto está sempre visível. Sem JavaScript, com movimento reduzido ou na impressão, fica só o quadro final.
+import binG from '../../cena/obra-g.bin?url';
+import binP from '../../cena/obra-p.bin?url';
+import capaG from '../../cena/obra-g.webp?url';
+import capaP from '../../cena/obra-p.webp?url';
+import q from '../../cena/quadros.json';
+const etapas = ['Projeto', 'Estrutura e paredes', 'Cobertura', 'Elétrica e iluminação'];
+---
+<section class="planta" aria-labelledby="t-planta" data-g={binG} data-p={binP} style={`--fim-g:${q.g.fundos.at(-1)};--fim-p:${q.p.fundos.at(-1)}`}>
+  <div class="palco">
+    <picture><source media="(min-width:1100px)" srcset={capaG} width={q.g.largura} height={q.g.altura} /><img src={capaP} width={q.p.largura} height={q.p.altura} alt="" loading="lazy" decoding="async" /></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="fala">
+      <h2 id="t-planta">Da planta à obra</h2>
+      <p>Projeto, obra civil e parte elétrica com a mesma empresa.</p>
+      <ol>{etapas.map((t) => <li>{t}</li>)}</ol>
+      <a class="passar" href="#depois-da-planta" hidden>Pular animação</a>
+    </div>
+    <small>Desenho ilustrativo</small>
+  </div>
+</section>
+<div id="depois-da-planta"></div>
+
+<script>
+  import q from '../../cena/quadros.json';
+  const secao = document.querySelector<HTMLElement>('.planta')!;
+  const palco = secao.querySelector<HTMLElement>('.palco')!;
+  const tela = secao.querySelector('canvas')!;
+  const ctx = tela.getContext('2d', { alpha: false });
+  const etapas = [...secao.querySelectorAll('li')];
+  const INICIO = [0, 0.2, 0.5, 0.74]; // onde cada etapa começa na cena
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  const largo = matchMedia('(min-width:1100px)');
+  const economia = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+
+  let vista: 'g' | 'p' = 'g', pacote: Blob | null = null, inicios: number[] = [];
+  let pos = -1, antes = 0, quadroRaf = 0, naTela = -1, pedido = 0;
+  const prontos = new Map<number, ImageBitmap>(), abrindo = new Set<number>();
+
+  // Só os quadros próximos ficam abertos: todos juntos ocupariam mais de 300 MB de memória.
+  async function abrir(i: number) {
+    if (!pacote || i < 0 || i >= inicios.length || prontos.has(i) || abrindo.has(i)) return;
+    abrindo.add(i);
+    const meu = pedido;
+    try {
+      const img = await createImageBitmap(pacote.slice(inicios[i], inicios[i] + q[vista].tamanhos[i], 'image/webp'));
+      if (meu !== pedido) return img.close();
+      prontos.set(i, img);
+      acordar();
+    } catch { /* quadro com defeito: fica o vizinho */ } finally { if (meu === pedido) abrindo.delete(i); }
+  }
+
+  function alvo() {
+    const r = secao.getBoundingClientRect(), curso = r.height - palco.offsetHeight;
+    return Math.min(1, Math.max(0, -r.top / (curso * 0.94))); // a cena pronta fica um pouco parada no fim
+  }
+
+  function quadro(agora: number) {
+    quadroRaf = 0;
+    const a = alvo(), dt = Math.min(64, agora - antes);
+    antes = agora;
+    pos = pos < 0 ? a : pos + (a - pos) * (1 - Math.exp(-dt / 90));
+    if (Math.abs(a - pos) < 0.0008) pos = a;
+
+    let etapa = 0;
+    INICIO.forEach((v, i) => { if (pos >= v) etapa = i; });
+    etapas.forEach((li, i) => { li.classList.toggle('feita', i <= etapa); li.classList.toggle('atual', i === etapa); });
+
+    const n = inicios.length;
+    if (pacote && n) {
+      const i = Math.round(pos * (n - 1));
+      for (const d of [0, 1, -1, 2, -2, 3, 4, -3]) abrir(i + d);
+      for (const [k, img] of prontos) if (Math.abs(k - i) > 8 && k !== naTela) { img.close(); prontos.delete(k); }
+      let melhor = -1;
+      for (const k of prontos.keys()) if (melhor < 0 || Math.abs(k - i) < Math.abs(melhor - i)) melhor = k;
+      if (melhor >= 0 && melhor !== naTela) {
+        ctx!.drawImage(prontos.get(melhor)!, 0, 0);
+        palco.style.setProperty('--fundo', q[vista].fundos[melhor]);
+        naTela = melhor;
+        secao.classList.add('pronta');
+      }
+    }
+    if (pos !== a) acordar();
+  }
+  function acordar() { if (!quadroRaf) { quadroRaf = requestAnimationFrame(quadro); } }
+  function rolou() { if (!quadroRaf) antes = performance.now() - 16; acordar(); }
+
+  function largar() {
+    pedido++;
+    prontos.forEach((b) => b.close());
+    prontos.clear(); abrindo.clear();
+    pacote = null; naTela = -1;
+    secao.classList.remove('pronta');
+    palco.style.removeProperty('--fundo');
+  }
+
+  async function carregar() {
+    largar();
+    vista = largo.matches ? 'g' : 'p';
+    const meu = pedido, d = q[vista];
+    let soma = 0;
+    inicios = d.tamanhos.map((t) => (soma += t) - t);
+    tela.width = d.largura; tela.height = d.altura;
+    try {
+      const r = await fetch(secao.dataset[vista]!);
+      const b = r.ok ? await r.blob() : null;
+      if (meu !== pedido) return;
+      if (b?.size !== soma) throw new Error('cena incompleta');
+      pacote = b;
+      rolou();
+    } catch { if (meu === pedido) desligar(); }
+  }
+
+  let perto: IntersectionObserver | undefined;
+  function ligar() {
+    if (!ctx || !('createImageBitmap' in window)) return;
+    secao.classList.add('viva');
+    secao.querySelector<HTMLElement>('.passar')!.hidden = false;
+    addEventListener('scroll', rolou, { passive: true });
+    addEventListener('resize', rolou);
+    // Baixa só quando a pessoa chega perto da seção.
+    perto = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { perto!.disconnect(); perto = undefined; carregar(); } }, { rootMargin: '900px 0px' });
+    perto.observe(secao);
+    rolou();
+  }
+  function desligar() {
+    removeEventListener('scroll', rolou);
+    removeEventListener('resize', rolou);
+    perto?.disconnect(); perto = undefined;
+    cancelAnimationFrame(quadroRaf); quadroRaf = 0;
+    largar();
+    secao.classList.remove('viva');
+    secao.querySelector<HTMLElement>('.passar')!.hidden = true;
+    etapas.forEach((li) => li.classList.remove('feita', 'atual'));
+  }
+  if (!calmo.matches && !economia) ligar();
+  calmo.addEventListener('change', () => { desligar(); if (!calmo.matches) ligar(); });
+  largo.addEventListener('change', () => { if (secao.classList.contains('viva') && !perto) carregar(); });
+</script>
+
+<style>
+  .planta { border-top: 1px solid var(--linha); }
+  .palco { position: relative; overflow: hidden; --fundo: var(--fim-p); background: var(--fundo); }
+  .palco img, canvas { display: block; width: 100%; height: auto; }
+  canvas { display: none; }
+  .fala { padding: 32px var(--recuo) 0; position: relative; z-index: 1; }
+  /* degradê da cor do fundo atrás do texto, para nada da cena passar por baixo das letras */
+  .fala::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -36px; background: linear-gradient(var(--fundo) 84%, transparent); }
+  .fala p { margin-top: 10px; max-width: 34ch; }
+  ol { margin-top: 16px; }
+  li { position: relative; padding: 5px 0 5px 24px; line-height: 1.35; }
+  li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 10px; border: 2px solid var(--luz); background: var(--luz); }
+  .viva li { color: var(--tinta2); }
+  .viva li::before { background: none; border-color: #8d9dc4; }
+  .viva li.feita::before { background: var(--luz); border-color: var(--luz); }
+  .viva li.atual { color: var(--tinta); font-weight: 600; }
+  .passar { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; margin-top: 6px; }
+  .passar[hidden] { display: none; }
+  small { position: absolute; right: 10px; bottom: 8px; background: var(--papel); padding: 1px 8px; font-size: 13px; }
+
+  .viva { height: 420vh; height: 420svh; }
+  .viva .palco { position: sticky; top: 0; height: 100vh; height: 100svh; }
+  .pronta canvas { display: block; }
+  .pronta picture { visibility: hidden; }
+
+  @media (max-width: 1099px) {
+    .palco { display: flex; flex-direction: column-reverse; }
+    .palco picture { margin-top: -12%; }
+    .viva .palco { display: block; }
+    .viva .palco picture, .viva canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; margin: 0; }
+    .viva .palco img, .viva canvas { max-height: 76svh; object-fit: cover; }
+  }
+  @media (min-width: 1100px) {
+    .palco { --fundo: var(--fim-g); height: min(100vh, 56.25vw); }
+    .palco img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
+    .fala::before { inset: 0 0 -8% 0; background: radial-gradient(ellipse 100% 78% at 0 38%, var(--fundo) 66%, transparent); }
+    .palco picture { position: absolute; inset: 0; }
+    .fala { padding: clamp(32px, 8vh, 90px) 0 0 var(--recuo); width: 34vw; }
+    .fala p { max-width: 30ch; }
+    .fala h2 { font-size: clamp(2rem, 3vw, 3rem); }
+  }
+  @media print { .planta { display: none; } }
+</style>

@@ -83,3 +83,13 @@ A Vercel publica a cada mudança na `main`, com as regras de `vercel.json`. Muda
 ## Autor
 
 Davi Dantas, [github.com/Taw3s](https://github.com/Taw3s)
+
+## Teste: "Da planta à obra"
+
+Seção da página inicial em que a rolagem faz um prédio genérico subir da planta e acender. É um teste, ainda sem aprovação:
+abre exceção às regras "Sem 3D" (`docs/BRIEF.md`) e "Nada mais se move" (`DESIGN.md`).
+
+- Para tirar: apague as duas linhas de `DaPlanta` em `src/pages/index.astro`.
+- Para mudar o prédio (precisa de Python 3.13 com `bpy==5.3.1` e `pillow`): `python 3d/obra.py PASTA --vista g`,
+  `python 3d/obra.py PASTA --vista p --quadros 64` e `python 3d/montar.py PASTA`. Leva cerca de 20 minutos.
+- Com movimento reduzido, economia de dados ou sem JavaScript, aparece só o prédio pronto.

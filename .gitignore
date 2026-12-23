@@ -67,6 +67,8 @@ build/
 _estudos/
 rascunho/
 *.py
+# Scripts que geram a cena "Da planta à obra"
+!3d/*.py
 
 # --- Instruções de trabalho -----------------------------------------------
 # Os arquivos fase*.md são anotações internas de desenvolvimento e não
